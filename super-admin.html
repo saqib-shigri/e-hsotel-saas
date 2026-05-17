@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>eHostel - Super Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f3f4f6;
+            overflow-x: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                width: 280px;
+                height: 100%;
+                background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+                transition: left 0.3s ease;
+                z-index: 1000;
+                overflow-y: auto;
+            }
+            .sidebar.open {
+                left: 0;
+            }
+            .overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+                display: none;
+            }
+            .overlay.open {
+                display: block;
+            }
+            .main-content {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+            .mobile-menu-btn {
+                display: block !important;
+                position: fixed;
+                top: 15px;
+                left: 15px;
+                z-index: 50;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+            .hide-mobile {
+                display: none !important;
+            }
+            .table-container {
+                overflow-x: auto;
+            }
+            .table-container table {
+                min-width: 550px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-only {
+                display: none !important;
+            }
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 280px;
+                height: 100%;
+                background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+                overflow-y: auto;
+                z-index: 100;
+                display: flex;
+                flex-direction: column;
+            }
+            .main-content {
+                margin-left: 280px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(5, 1fr) !important;
+                gap: 20px !important;
+            }
+            .sidebar-nav {
+                flex: 1;
+            }
+            .sidebar-footer {
+                margin-top: auto;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                padding: 16px 20px;
+            }
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-nav {
+            flex: 1;
+        }
+        .sidebar-footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 16px 20px;
+            margin-top: auto;
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15);
+        }
+        .stat-card.active {
+            border: 2px solid #6366f1;
+            background: #eef2ff;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            margin: 4px 8px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            color: #e5e7eb;
+        }
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .nav-link i {
+            width: 24px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: white;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .modal {
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .hostel-portal-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            transition: all 0.3s ease;
+        }
+        .hostel-portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(16,185,129,0.4);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== SETUP PAGE ========== -->
+<div id="setupPage" class="min-h-screen bg-gradient-to-br from-indigo-900 to-purple-800 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+        <div class="text-center mb-6">
+            <i class="fas fa-crown text-4xl text-indigo-600"></i>
+            <h1 class="text-2xl font-bold mt-2" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent;">eHostel Setup</h1>
+            <p class="text-gray-500 text-sm">Create your super admin account</p>
+        </div>
+        <form id="setupForm" class="space-y-4">
+            <input type="text" id="saName" placeholder="Full Name" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500" required>
+            <input type="email" id="saEmail" placeholder="Email Address" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500" required>
+            <input type="password" id="saPassword" placeholder="Password" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500" required>
+            <input type="text" id="saBusiness" placeholder="Business Name" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500" required>
+            <input type="tel" id="adminWhatsapp" placeholder="Your WhatsApp Number" class="w-full px-4 py-2 border rounded-lg" required>
+            <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Complete Setup</button>
+        </form>
+    </div>
+</div>
+
+<!-- ========== SUPER ADMIN DASHBOARD ========== -->
+<div id="dashboardPage" class="hidden min-h-screen">
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="p-5 border-b border-white/10">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-crown text-2xl text-yellow-400"></i>
+                <span class="text-xl font-bold text-white">eHostel</span>
+                <span class="text-xs bg-yellow-500/20 px-2 py-0.5 rounded-full text-yellow-300">Super Admin</span>
+            </div>
+            <p class="text-gray-400 text-sm mt-2" id="businessNameDisplay">Loading...</p>
+        </div>
+        <nav class="sidebar-nav mt-4">
+            <a href="#" onclick="showPage('dashboard'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="#" onclick="showPage('hostels'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-building"></i> Manage Hostels</a>
+            <a href="#" onclick="showPage('addHostel'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-plus-circle"></i> Add New Hostel</a>
+            <a href="#" onclick="showPage('subscriptions'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-credit-card"></i> Subscriptions</a>
+            <a href="#" onclick="showPage('payments'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-money-bill-wave"></i> Payment Requests</a>
+            <a href="#" onclick="showPage('notifications'); closeSidebar(); return false;" class="nav-link"><i class="fab fa-whatsapp"></i> WhatsApp Alerts</a>
+            <a href="#" onclick="showPage('settings'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="nav-link text-red-400 hover:text-red-300 w-full" style="margin: 0;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+    
+    <!-- Overlay -->
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-content min-h-screen bg-gray-100">
+        <!-- Mobile Header -->
+        <div class="mobile-header lg:hidden p-3 bg-white shadow-md sticky top-0 z-40">
+            <button onclick="toggleSidebar()" class="mobile-menu-btn bg-indigo-600 text-white p-3 rounded-xl shadow-lg">
+                <i class="fas fa-bars text-xl"></i> Menu
+            </button>
+            <h1 class="text-center text-lg font-semibold text-gray-800 mt-2" id="mobilePageTitle">Dashboard</h1>
+            <div class="flex justify-center gap-3 mt-2">
+                <div class="relative cursor-pointer" onclick="showPage('payments')">
+                    <i class="fas fa-bell text-lg text-gray-600"></i>
+                    <span id="mobileNotificationCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5 hidden"></span>
+                </div>
+                <span class="text-xs text-gray-500" id="mobileDate"></span>
+                <span class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full"><i class="fas fa-check-circle"></i> Active</span>
+            </div>
+            <div class="mt-3 text-center">
+                <a href="hostel-login.html" target="_blank" class="hostel-portal-btn inline-flex items-center gap-2 text-white px-4 py-2 rounded-lg text-sm">
+                    <i class="fas fa-users"></i> Hostel Owner Portal
+                </a>
+            </div>
+        </div>
+        
+        <!-- Desktop Header -->
+        <header class="hidden lg:flex bg-white shadow-md px-6 py-4 justify-between items-center sticky top-0 z-30">
+            <h1 class="text-xl font-semibold text-gray-800" id="pageTitle">Dashboard</h1>
+            <div class="flex items-center gap-4">
+                <a href="hostel-login.html" target="_blank" class="hostel-portal-btn text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                    <i class="fas fa-users"></i> Hostel Portal
+                </a>
+                <div class="relative cursor-pointer" onclick="showPage('payments')">
+                    <i class="fas fa-bell text-xl text-gray-600"></i>
+                    <span id="notificationCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5 hidden"></span>
+                </div>
+                <span class="text-sm text-gray-500" id="currentDate"></span>
+                <span class="text-sm bg-green-100 text-green-600 px-3 py-1 rounded-full"><i class="fas fa-check-circle"></i> Active</span>
+            </div>
+        </header>
+        
+        <div class="p-6" id="pageContent"></div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="hostelModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 modal max-h-[80vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold" id="modalTitle">Hostel Details</h3><button onclick="closeModal()" class="text-gray-400"><i class="fas fa-times text-2xl"></i></button></div>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<div id="deleteModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 modal">
+        <h3 class="text-xl font-bold text-red-600 mb-4">Confirm Delete</h3>
+        <p id="deleteMsg" class="mb-4">Are you sure?</p>
+        <div class="flex gap-3"><button onclick="confirmDelete()" class="flex-1 bg-red-600 text-white py-2 rounded-lg">Delete</button><button onclick="closeDeleteModal()" class="flex-1 bg-gray-200 py-2 rounded-lg">Cancel</button></div>
+    </div>
+</div>
+
+<div id="sendMessageModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 modal">
+        <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold">Send WhatsApp Message</h3><button onclick="closeSendMessageModal()" class="text-gray-400"><i class="fas fa-times text-2xl"></i></button></div>
+        <div id="sendMessageContent"></div>
+    </div>
+</div>
+
+<div id="paymentProofModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 modal max-h-[80vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold">Payment Proof</h3><button onclick="closePaymentProofModal()" class="text-gray-400"><i class="fas fa-times text-2xl"></i></button></div>
+        <div id="paymentProofContent"></div>
+    </div>
+</div>
+
+<script>
+    // ========== DATA ==========
+    let superAdmin = { isSetup: false, name: "", email: "", password: "", businessName: "", adminWhatsapp: "", paymentMethods: "" };
+    let hostels = [
+        { id: 1, name: "Sky Boy Hostel", ownerName: "Ali", email: "ali@skyboy.com", phone: "03215749975", subscriptionPlan: "monthly", subscriptionStatus: "active", subscriptionStart: new Date().toISOString(), address: "Main Street", students: [], rooms: [] },
+        { id: 2, name: "Moon Light Hostel", ownerName: "Sara", email: "sara@moonlight.com", phone: "03001234567", subscriptionPlan: "yearly", subscriptionStatus: "active", subscriptionStart: new Date().toISOString(), address: "Gulberg, Lahore", students: [], rooms: [] },
+        { id: 3, name: "Green Valley Hostel", ownerName: "Ahmed", email: "ahmed@greenvalley.com", phone: "03123456789", subscriptionPlan: "trial", subscriptionStatus: "active", subscriptionStart: new Date().toISOString(), address: "Johar Town", students: [], rooms: [] }
+    ];
+    let paymentRequests = [
+        { id: 1, hostelId: 1, hostelName: "Sky Boy Hostel", ownerName: "Ali", amount: 1000, plan: "monthly", paymentMethod: "Bank Transfer", status: "approved", createdAt: "2024-04-30 10:30 AM", proofImage: null },
+        { id: 2, hostelId: 2, hostelName: "Moon Light Hostel", ownerName: "Sara", amount: 10000, plan: "yearly", paymentMethod: "Easypaisa", status: "pending", createdAt: "2024-04-30 02:15 PM", proofImage: null },
+        { id: 3, hostelId: 3, hostelName: "Green Valley Hostel", ownerName: "Ahmed", amount: 0, plan: "trial", paymentMethod: "Trial", status: "approved", createdAt: "2024-04-29 09:00 AM", proofImage: null }
+    ];
+    let notificationLogs = [
+        { date: "2024-04-30 10:30 AM", to: "03215749975", message: "✅ Payment Confirmed! Your monthly plan is now active.", status: "sent", hostel: "Sky Boy Hostel" }
+    ];
+    let deleteId = null;
+    let currentPage = 'dashboard';
+    let currentFilter = 'all';
+    let paymentFilter = 'pending';
+    let subscriptionFilter = 'all';
+
+    function getCurrentDate() { return new Date().toLocaleDateString('en-PK'); }
+    
+    function showToast(msg, type) { 
+        let t = document.createElement('div');
+        t.className = `toast ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+        t.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} mr-2"></i>${msg}`;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+
+    function sendWhatsAppMessage(phone, msg, hostel) {
+        notificationLogs.unshift({ date: new Date().toLocaleString(), to: phone, message: msg, status: 'sent', hostel: hostel });
+        if(notificationLogs.length > 100) notificationLogs.pop();
+        localStorage.setItem('ehostel_notifications', JSON.stringify(notificationLogs));
+        showToast(`📱 Message sent to ${hostel}`, 'success');
+        return true;
+    }
+
+    function updateBadge() {
+        let pending = paymentRequests.filter(p => p.status === 'pending').length;
+        let badge = document.getElementById('notificationCount');
+        let mobileBadge = document.getElementById('mobileNotificationCount');
+        if(pending > 0) { 
+            if(badge) badge.classList.remove('hidden'); 
+            if(mobileBadge) mobileBadge.classList.remove('hidden');
+            if(badge) badge.innerHTML = pending > 9 ? '9+' : pending;
+            if(mobileBadge) mobileBadge.innerHTML = pending > 9 ? '9+' : pending;
+        } else { 
+            if(badge) badge.classList.add('hidden'); 
+            if(mobileBadge) mobileBadge.classList.add('hidden');
+        }
+    }
+
+    function loadData() {
+        let sa = localStorage.getItem('ehostel_superadmin');
+        let h = localStorage.getItem('ehostel_hostels');
+        let logs = localStorage.getItem('ehostel_notifications');
+        let payments = localStorage.getItem('ehostel_payments');
+        if(sa) superAdmin = JSON.parse(sa);
+        if(h) hostels = JSON.parse(h);
+        if(logs) notificationLogs = JSON.parse(logs);
+        if(payments) paymentRequests = JSON.parse(payments);
+        return superAdmin.isSetup;
+    }
+    function saveSuperAdmin() { localStorage.setItem('ehostel_superadmin', JSON.stringify(superAdmin)); }
+    function saveHostels() { localStorage.setItem('ehostel_hostels', JSON.stringify(hostels)); }
+    function savePayments() { localStorage.setItem('ehostel_payments', JSON.stringify(paymentRequests)); }
+
+    // Setup
+    document.getElementById('setupForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        superAdmin = {
+            isSetup: true,
+            name: document.getElementById('saName').value,
+            email: document.getElementById('saEmail').value,
+            password: document.getElementById('saPassword').value,
+            businessName: document.getElementById('saBusiness').value,
+            adminWhatsapp: document.getElementById('adminWhatsapp').value,
+            paymentMethods: "Easypaisa, Bank Transfer, JazzCash"
+        };
+        saveSuperAdmin();
+        showToast('Setup complete! 🎉', 'success');
+        document.getElementById('setupPage').classList.add('hidden');
+        document.getElementById('dashboardPage').classList.remove('hidden');
+        document.getElementById('businessNameDisplay').innerHTML = superAdmin.businessName;
+        document.getElementById('currentDate').innerHTML = getCurrentDate();
+        document.getElementById('mobileDate').innerHTML = getCurrentDate();
+        updateBadge();
+        loadDashboard();
+    });
+
+    // Sidebar functions
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('overlay').classList.toggle('open');
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('open');
+    }
+    function closeModal() { document.getElementById('hostelModal').classList.add('hidden'); }
+    function closeDeleteModal() { document.getElementById('deleteModal').classList.add('hidden'); deleteId = null; }
+    function closeSendMessageModal() { document.getElementById('sendMessageModal').classList.add('hidden'); }
+    function closePaymentProofModal() { document.getElementById('paymentProofModal').classList.add('hidden'); }
+
+    // Payment Functions
+    function approvePayment(id) {
+        let req = paymentRequests.find(r => r.id === id);
+        if(req) {
+            req.status = 'approved';
+            let hostel = hostels.find(h => h.id === req.hostelId);
+            if(hostel) {
+                hostel.subscriptionStatus = 'active';
+                hostel.subscriptionStart = new Date().toISOString();
+                saveHostels();
+                sendWhatsAppMessage(hostel.phone, `✅ Payment Confirmed! Your ${req.plan} plan is now active.`, hostel.name);
+            }
+            savePayments();
+            updateBadge();
+            showToast(`Payment approved!`, 'success');
+            if(currentPage === 'payments') loadPaymentsPage();
+        }
+    }
+    
+    function rejectPayment(id) {
+        let req = paymentRequests.find(r => r.id === id);
+        if(req) {
+            req.status = 'rejected';
+            savePayments();
+            updateBadge();
+            showToast(`Payment rejected!`, 'warning');
+            if(currentPage === 'payments') loadPaymentsPage();
+        }
+    }
+    
+    function viewPaymentProof(id) {
+        let req = paymentRequests.find(r => r.id === id);
+        if(req && req.proofImage) {
+            document.getElementById('paymentProofContent').innerHTML = '<div class="space-y-4"><div class="bg-gray-50 p-3 rounded-lg"><p><strong>Hostel:</strong> ' + req.hostelName + '</p><p><strong>Amount:</strong> PKR ' + req.amount + '</p><p><strong>Method:</strong> ' + req.paymentMethod + '</p></div><img src="' + req.proofImage + '" class="w-full rounded-lg border"><div class="flex gap-2 mt-4"><button onclick="approvePayment(' + req.id + '); closePaymentProofModal();" class="flex-1 bg-green-600 text-white py-2 rounded-lg">Approve</button><button onclick="rejectPayment(' + req.id + '); closePaymentProofModal();" class="flex-1 bg-red-600 text-white py-2 rounded-lg">Reject</button><button onclick="closePaymentProofModal()" class="flex-1 bg-gray-200 py-2 rounded-lg">Close</button></div></div>';
+            document.getElementById('paymentProofModal').classList.remove('hidden');
+        } else {
+            showToast('No proof available', 'error');
+        }
+    }
+
+    // ========== DASHBOARD ==========
+    function loadDashboard() {
+        let total = hostels.length;
+        let active = hostels.filter(h => h.subscriptionStatus === 'active').length;
+        let revenue = hostels.reduce((s, h) => s + (h.subscriptionPlan === 'monthly' ? 1000 : h.subscriptionPlan === 'yearly' ? 10000 : 0), 0);
+        let pending = paymentRequests.filter(p => p.status === 'pending').length;
+        updateBadge();
+        
+        let filtered = currentFilter === 'all' ? hostels.slice(0,5) : currentFilter === 'total' ? hostels : hostels.filter(h => h.subscriptionStatus === 'active');
+        let title = currentFilter === 'all' ? 'Recent Hostels' : currentFilter === 'total' ? 'All Hostels' : 'Active Hostels';
+        
+        let html = '<div class="stats-grid grid gap-4 mb-6">';
+        html += '<div class="bg-white rounded-xl shadow-md p-4 stat-card ' + (currentFilter === 'total' ? 'active' : '') + '" onclick="setFilter(\'total\')"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Total Hostels</p><p class="text-2xl font-bold">' + total + '</p></div><i class="fas fa-building text-3xl text-blue-500"></i></div></div>';
+        html += '<div class="bg-white rounded-xl shadow-md p-4 stat-card ' + (currentFilter === 'active' ? 'active' : '') + '" onclick="setFilter(\'active\')"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Active Hostels</p><p class="text-2xl font-bold text-green-600">' + active + '</p></div><i class="fas fa-check-circle text-3xl text-green-500"></i></div></div>';
+        html += '<div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Total Revenue</p><p class="text-2xl font-bold text-yellow-600">PKR ' + revenue + '</p></div><i class="fas fa-chart-line text-3xl text-yellow-500"></i></div></div>';
+        html += '<div class="bg-white rounded-xl shadow-md p-4 stat-card cursor-pointer" onclick="showPage(\'payments\')"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Pending</p><p class="text-2xl font-bold text-orange-600">' + pending + '</p></div><i class="fas fa-clock text-3xl text-orange-500"></i></div></div>';
+        html += '<div class="bg-white rounded-xl shadow-md p-4 stat-card cursor-pointer" onclick="showPage(\'addHostel\')"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Add New</p><p class="text-2xl font-bold text-purple-600">+</p></div><i class="fas fa-plus-circle text-3xl text-purple-500"></i></div></div>';
+        html += '</div>';
+        
+        html += '<div class="bg-white rounded-xl shadow-md p-4"><div class="flex justify-between items-center mb-4 flex-wrap gap-2"><h3 class="text-lg font-semibold">' + title + '</h3><button onclick="showPage(\'addHostel\')" class="btn-primary">Add Hostel</button>';
+        if(currentFilter !== 'all') html += '<button onclick="setFilter(\'all\')" class="text-indigo-600 text-sm">Clear Filter</button>';
+        html += '</div>';
+        html += '<div class="overflow-x-auto"><table class="w-full border-collapse"><thead class="bg-gray-50">';
+        html += '<tr><th class="p-2 text-left">#</th><th class="p-2 text-left">Hostel</th><th class="p-2 text-left hide-mobile">Owner</th><th class="p-2 text-left hidden md:table-cell">Phone</th><th class="p-2 text-left">Plan</th><th class="p-2 text-left hide-mobile">Status</th><th class="p-2 text-left">Actions</th></tr></thead><tbody>';
+        
+        for(let i = 0; i < filtered.length; i++) {
+            let h = filtered[i];
+            html += '<tr class="border-b hover:bg-gray-50"><td class="p-2">' + (i+1) + '</td>';
+            html += '<td class="p-2 font-semibold">' + h.name + '</td>';
+            html += '<td class="p-2 hide-mobile">' + h.ownerName + '</td>';
+            html += '<td class="p-2 hidden md:table-cell">' + h.phone + '</td>';
+            html += '<td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs ' + (h.subscriptionPlan === 'monthly' ? 'bg-blue-100 text-blue-700' : (h.subscriptionPlan === 'yearly' ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-600')) + ' capitalize">' + h.subscriptionPlan + '</span></td>';
+            html += '<td class="p-2 hide-mobile"><span class="px-2 py-0.5 rounded-full text-xs ' + (h.subscriptionStatus === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700') + '">' + h.subscriptionStatus + '</span></td>';
+            html += '<td class="p-2"><div class="flex gap-2"><button onclick="viewHostel(' + h.id + ')" class="text-blue-600"><i class="fas fa-eye"></i></button><button onclick="openWhatsAppModal(' + h.id + ')" class="text-green-600"><i class="fab fa-whatsapp"></i></button><button onclick="openRenewModal(' + h.id + ')" class="text-purple-600"><i class="fas fa-sync-alt"></i></button><button onclick="deleteHostelItem(' + h.id + ')" class="text-red-600"><i class="fas fa-trash"></i></button></div></td></tr>';
+        }
+        if(filtered.length === 0) html += '<tr><td colspan="7" class="text-center py-8 text-gray-500">No hostels yet</td></tr>';
+        html += '</tbody></table></div></div>';
+        document.getElementById('pageContent').innerHTML = html;
+    }
+
+    function setFilter(filter) { currentFilter = filter; loadDashboard(); }
+
+    // ========== HOSTELS PAGE ==========
+    function loadHostelsPage() {
+        let html = '<div class="bg-white rounded-xl shadow-md p-4"><div class="flex justify-between items-center mb-4 flex-wrap gap-2"><h3 class="text-lg font-semibold">All Hostels</h3><button onclick="showPage(\'addHostel\')" class="btn-primary">Add New Hostel</button></div>';
+        html += '<div class="overflow-x-auto"><table class="w-full border-collapse"><thead class="bg-gray-50">';
+        html += '<tr><th class="p-2">ID</th><th class="p-2">Hostel</th><th class="p-2 hide-mobile">Owner</th><th class="p-2 hidden md:table-cell">Phone</th><th class="p-2">Plan</th><th class="p-2 hide-mobile">Status</th><th class="p-2">Actions</th></tr></thead><tbody>';
+        
+        for(let i = 0; i < hostels.length; i++) {
+            let h = hostels[i];
+            html += '<tr class="border-b hover:bg-gray-50"><td class="p-2 font-mono">' + h.id + '</td>';
+            html += '<td class="p-2 font-semibold">' + h.name + '</td>';
+            html += '<td class="p-2 hide-mobile">' + h.ownerName + '</td>';
+            html += '<td class="p-2 hidden md:table-cell">' + h.phone + '</td>';
+            html += '<td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs capitalize">' + h.subscriptionPlan + '</span></td>';
+            html += '<td class="p-2 hide-mobile"><span class="px-2 py-0.5 rounded-full text-xs ' + (h.subscriptionStatus === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700') + '">' + h.subscriptionStatus + '</span></td>';
+            html += '<td class="p-2"><div class="flex gap-2"><button onclick="viewHostel(' + h.id + ')" class="text-blue-600"><i class="fas fa-eye"></i></button><button onclick="openWhatsAppModal(' + h.id + ')" class="text-green-600"><i class="fab fa-whatsapp"></i></button><button onclick="deleteHostelItem(' + h.id + ')" class="text-red-600"><i class="fas fa-trash"></i></button></div></td></tr>';
+        }
+        if(hostels.length === 0) html += '<tr><td colspan="7" class="text-center py-8 text-gray-500">No hostels added yet</td></tr>';
+        html += '</tbody></table></div></div>';
+        document.getElementById('pageContent').innerHTML = html;
+    }
+
+    // ========== ADD HOSTEL PAGE ==========
+    function loadAddHostelPage() {
+        let html = '<div class="bg-white rounded-xl shadow-md p-6 max-w-2xl mx-auto"><h3 class="text-lg font-semibold mb-4">Add New Hostel Owner</h3>';
+        html += '<form id="addHostelForm" class="space-y-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><input type="text" id="newName" placeholder="Hostel Name" class="w-full px-3 py-2 border rounded-lg" required><input type="text" id="newOwner" placeholder="Owner Name" class="w-full px-3 py-2 border rounded-lg" required></div>';
+        html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-4"><input type="email" id="newEmail" placeholder="Email" class="w-full px-3 py-2 border rounded-lg" required><input type="tel" id="newPhone" placeholder="Phone (WhatsApp)" class="w-full px-3 py-2 border rounded-lg" required></div>';
+        html += '<textarea id="newAddress" rows="2" placeholder="Address" class="w-full px-3 py-2 border rounded-lg"></textarea>';
+        html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-4"><input type="password" id="newPassword" placeholder="Password" class="w-full px-3 py-2 border rounded-lg" required><select id="newPlan" class="w-full px-3 py-2 border rounded-lg"><option value="trial">📋 Trial (7 days - Free)</option><option value="monthly">📅 Monthly - PKR 1,000</option><option value="yearly">🎯 Yearly - PKR 10,000</option></select></div>';
+        html += '<button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg">Add Hostel Owner</button></form></div>';
+        document.getElementById('pageContent').innerHTML = html;
+        
+        document.getElementById('addHostelForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let newId = hostels.length + 1;
+            let newHostel = {
+                id: newId,
+                name: document.getElementById('newName').value,
+                ownerName: document.getElementById('newOwner').value,
+                email: document.getElementById('newEmail').value,
+                phone: document.getElementById('newPhone').value,
+                address: document.getElementById('newAddress').value,
+                password: document.getElementById('newPassword').value,
+                subscriptionPlan: document.getElementById('newPlan').value,
+                subscriptionStatus: 'active',
+                subscriptionStart: new Date().toISOString(),
+                students: [],
+                rooms: []
+            };
+            hostels.push(newHostel);
+            saveHostels();
+            sendWhatsAppMessage(newHostel.phone, '🎉 Welcome to eHostel! Your hostel "' + newHostel.name + '" has been registered. Login: ' + newHostel.email, newHostel.name);
+            showToast('Hostel added!', 'success');
+            showPage('hostels');
+        });
+    }
+
+    // ========== SUBSCRIPTIONS PAGE ==========
+    function setSubscriptionFilter(filter) {
+        subscriptionFilter = filter;
+        loadSubscriptionsPage();
+    }
+
+    function loadSubscriptionsPage() {
+        let monthly = hostels.filter(h => h.subscriptionPlan === 'monthly').length;
+        let yearly = hostels.filter(h => h.subscriptionPlan === 'yearly').length;
+        let trial = hostels.filter(h => h.subscriptionPlan === 'trial').length;
+        let revenue = monthly * 1000 + yearly * 10000;
+        
+        let filteredHostels = [];
+        if(subscriptionFilter === 'monthly') {
+            filteredHostels = hostels.filter(h => h.subscriptionPlan === 'monthly');
+        } else if(subscriptionFilter === 'yearly') {
+            filteredHostels = hostels.filter(h => h.subscriptionPlan === 'yearly');
+        } else if(subscriptionFilter === 'trial') {
+            filteredHostels = hostels.filter(h => h.subscriptionPlan === 'trial');
+        } else {
+            filteredHostels = hostels;
+        }
+        
+        let filterTitle = subscriptionFilter === 'monthly' ? '📅 Monthly Plan Hostels' : 
+                          subscriptionFilter === 'yearly' ? '🎯 Yearly Plan Hostels' : 
+                          subscriptionFilter === 'trial' ? '📋 Trial Plan Hostels (7 days)' : 
+                          '📊 All Subscriptions';
+        
+        let html = '<div class="grid grid-cols-1 sm:grid-cols-4 gap-5 mb-6">';
+        
+        // All Plans Button
+        html += '<div class="rounded-xl p-5 text-center cursor-pointer transition-all duration-300 transform hover:scale-105 ' + (subscriptionFilter === 'all' ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg' : 'bg-gray-200 hover:bg-gray-300') + '" onclick="setSubscriptionFilter(\'all\')">';
+        html += '<div class="flex justify-between items-center"><div><p class="text-sm opacity-90 ' + (subscriptionFilter === 'all' ? 'text-white' : 'text-gray-600') + '">All Plans</p><p class="text-3xl font-bold ' + (subscriptionFilter === 'all' ? 'text-white' : 'text-indigo-600') + '">' + hostels.length + '</p></div><i class="fas fa-chart-pie text-4xl ' + (subscriptionFilter === 'all' ? 'text-white' : 'text-indigo-500') + '"></i></div>';
+        html += subscriptionFilter === 'all' ? '<p class="text-xs text-white/80 mt-2">▼ Currently viewing</p>' : '<p class="text-xs text-gray-400 mt-2">Click to view all</p>';
+        html += '</div>';
+        
+        // Monthly Button
+        html += '<div class="rounded-xl p-5 text-center cursor-pointer transition-all duration-300 transform hover:scale-105 ' + (subscriptionFilter === 'monthly' ? 'bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg' : 'bg-gray-200 hover:bg-gray-300') + '" onclick="setSubscriptionFilter(\'monthly\')">';
+        html += '<div class="flex justify-between items-center"><div><p class="text-sm opacity-90 ' + (subscriptionFilter === 'monthly' ? 'text-white' : 'text-gray-600') + '">Monthly Plans</p><p class="text-3xl font-bold ' + (subscriptionFilter === 'monthly' ? 'text-white' : 'text-blue-600') + '">' + monthly + '</p><p class="text-xs ' + (subscriptionFilter === 'monthly' ? 'text-white/80' : 'text-gray-500') + '">PKR 1,000 each</p></div><i class="fas fa-calendar-alt text-4xl ' + (subscriptionFilter === 'monthly' ? 'text-white' : 'text-blue-500') + '"></i></div>';
+        html += subscriptionFilter === 'monthly' ? '<p class="text-xs text-white/80 mt-2">▼ Currently viewing</p>' : '<p class="text-xs text-gray-400 mt-2">Click to view monthly</p>';
+        html += '</div>';
+        
+        // Yearly Button
+        html += '<div class="rounded-xl p-5 text-center cursor-pointer transition-all duration-300 transform hover:scale-105 ' + (subscriptionFilter === 'yearly' ? 'bg-gradient-to-r from-purple-500 to-pink-600 shadow-lg' : 'bg-gray-200 hover:bg-gray-300') + '" onclick="setSubscriptionFilter(\'yearly\')">';
+        html += '<div class="flex justify-between items-center"><div><p class="text-sm opacity-90 ' + (subscriptionFilter === 'yearly' ? 'text-white' : 'text-gray-600') + '">Yearly Plans</p><p class="text-3xl font-bold ' + (subscriptionFilter === 'yearly' ? 'text-white' : 'text-purple-600') + '">' + yearly + '</p><p class="text-xs ' + (subscriptionFilter === 'yearly' ? 'text-white/80' : 'text-gray-500') + '">PKR 10,000 each</p></div><i class="fas fa-calendar-check text-4xl ' + (subscriptionFilter === 'yearly' ? 'text-white' : 'text-purple-500') + '"></i></div>';
+        html += subscriptionFilter === 'yearly' ? '<p class="text-xs text-white/80 mt-2">▼ Currently viewing</p>' : '<p class="text-xs text-gray-400 mt-2">Click to view yearly</p>';
+        html += '</div>';
+        
+        // Trial Button
+        html += '<div class="rounded-xl p-5 text-center cursor-pointer transition-all duration-300 transform hover:scale-105 ' + (subscriptionFilter === 'trial' ? 'bg-gradient-to-r from-green-500 to-emerald-600 shadow-lg' : 'bg-gray-200 hover:bg-gray-300') + '" onclick="setSubscriptionFilter(\'trial\')">';
+        html += '<div class="flex justify-between items-center"><div><p class="text-sm opacity-90 ' + (subscriptionFilter === 'trial' ? 'text-white' : 'text-gray-600') + '">Trial Plans</p><p class="text-3xl font-bold ' + (subscriptionFilter === 'trial' ? 'text-white' : 'text-green-600') + '">' + trial + '</p><p class="text-xs ' + (subscriptionFilter === 'trial' ? 'text-white/80' : 'text-gray-500') + '">7 days free</p></div><i class="fas fa-gem text-4xl ' + (subscriptionFilter === 'trial' ? 'text-white' : 'text-green-500') + '"></i></div>';
+        html += subscriptionFilter === 'trial' ? '<p class="text-xs text-white/80 mt-2">▼ Currently viewing</p>' : '<p class="text-xs text-gray-400 mt-2">Click to view trial</p>';
+        html += '</div>';
+        html += '</div>';
+        
+        html += '<div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">' + filterTitle + '</h3>';
+        html += '<div class="overflow-x-auto"><table class="w-full border-collapse"><thead class="bg-gray-50">';
+        html += '<tr><th class="p-3 text-left text-sm font-semibold">#</th><th class="p-3 text-left text-sm font-semibold">Hostel Name</th><th class="p-3 text-left text-sm font-semibold">Owner</th><th class="p-3 text-left text-sm font-semibold">Plan</th><th class="p-3 text-left text-sm font-semibold">Started On</th><th class="p-3 text-left text-sm font-semibold">Expiry</th><th class="p-3 text-left text-sm font-semibold">Status</th><th class="p-3 text-left text-sm font-semibold">Action</th></tr></thead><tbody>';
+        
+        for(let idx = 0; idx < filteredHostels.length; idx++) {
+            let h = filteredHostels[idx];
+            let expiryDate = '';
+            let expiryClass = '';
+            let startDate = new Date(h.subscriptionStart);
+            
+            if(h.subscriptionPlan === 'trial') {
+                let expiry = new Date(startDate);
+                expiry.setDate(expiry.getDate() + 7);
+                expiryDate = expiry.toLocaleDateString();
+                let daysLeft = Math.ceil((expiry - new Date()) / (1000 * 60 * 60 * 24));
+                if(daysLeft > 0) {
+                    expiryClass = 'text-yellow-600';
+                    expiryDate += ' (' + daysLeft + ' days left)';
+                } else if(daysLeft === 0) {
+                    expiryClass = 'text-orange-600';
+                    expiryDate += ' (Expires today)';
+                } else {
+                    expiryClass = 'text-red-600';
+                    expiryDate += ' (Expired)';
+                }
+            } else if(h.subscriptionPlan === 'monthly') {
+                let expiry = new Date(startDate);
+                expiry.setMonth(expiry.getMonth() + 1);
+                expiryDate = expiry.toLocaleDateString();
+                let daysLeft = Math.ceil((expiry - new Date()) / (1000 * 60 * 60 * 24));
+                if(daysLeft > 0) {
+                    expiryClass = 'text-gray-600';
+                    expiryDate += ' (' + daysLeft + ' days left)';
+                } else {
+                    expiryClass = 'text-red-600';
+                    expiryDate += ' (Expired)';
+                }
+            } else if(h.subscriptionPlan === 'yearly') {
+                let expiry = new Date(startDate);
+                expiry.setFullYear(expiry.getFullYear() + 1);
+                expiryDate = expiry.toLocaleDateString();
+                let daysLeft = Math.ceil((expiry - new Date()) / (1000 * 60 * 60 * 24));
+                if(daysLeft > 0) {
+                    expiryClass = 'text-gray-600';
+                    expiryDate += ' (' + daysLeft + ' days left)';
+                } else {
+                    expiryClass = 'text-red-600';
+                    expiryDate += ' (Expired)';
+                }
+            }
+            
+            let planColor = h.subscriptionPlan === 'monthly' ? 'bg-blue-100 text-blue-700' : 
+                           h.subscriptionPlan === 'yearly' ? 'bg-purple-100 text-purple-700' : 
+                           'bg-green-100 text-green-700';
+            
+            html += '<tr class="border-b hover:bg-gray-50 cursor-pointer" onclick="viewHostel(' + h.id + ')">';
+            html += '<td class="p-3 text-sm">' + (idx + 1) + '</td>';
+            html += '<td class="p-3 text-sm font-semibold text-gray-800">' + h.name + '</td>';
+            html += '<td class="p-3 text-sm text-gray-600">' + h.ownerName + '</td>';
+            html += '<td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-medium ' + planColor + ' capitalize">' + h.subscriptionPlan + '</span></td>';
+            html += '<td class="p-3 text-sm text-gray-600">' + new Date(h.subscriptionStart).toLocaleDateString() + '</td>';
+            html += '<td class="p-3 text-sm ' + expiryClass + '">' + expiryDate + '</td>';
+            html += '<td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs ' + (h.subscriptionStatus === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700') + '">' + (h.subscriptionStatus === 'active' ? '✅ Active' : '❌ Inactive') + '</span></td>';
+            html += '<td class="p-3"><button onclick="event.stopPropagation(); openRenewModal(' + h.id + ')" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-lg text-xs transition">Renew</button></td>';
+            html += '</tr>';
+        }
+        if(filteredHostels.length === 0) {
+            html += '<tr class="border-b"><td colspan="8" class="text-center py-8 text-gray-500"><i class="fas fa-inbox text-4xl mb-2 block"></i>No ' + subscriptionFilter + ' subscription plans found</td></tr>';
+        }
+        html += '</tbody>}</div></div>';
+        document.getElementById('pageContent').innerHTML = html;
+    }
+
+    // ========== PAYMENTS PAGE ==========
+    function setPaymentFilter(filter) {
+        paymentFilter = filter;
+        loadPaymentsPage();
+    }
+
+    function loadPaymentsPage() {
+        let pending = paymentRequests.filter(p => p.status === 'pending');
+        let approved = paymentRequests.filter(p => p.status === 'approved');
+        let rejected = paymentRequests.filter(p => p.status === 'rejected');
+        
+        let filteredData = [];
+        if(paymentFilter === 'pending') filteredData = pending;
+        else if(paymentFilter === 'approved') filteredData = approved;
+        else if(paymentFilter === 'rejected') filteredData = rejected;
+        
+        let filterTitle = paymentFilter === 'pending' ? '📋 Pending Payment Requests' : 
+                         paymentFilter === 'approved' ? '✅ Approved Payment Requests' : 
+                         '❌ Rejected Payment Requests';
+        
+        let html = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">';
+        
+        // Pending Button
+        html += '<div class="rounded-xl p-5 text-center cursor-pointer transition-all duration-300 transform hover:scale-105 ' + (paymentFilter === 'pending' ? 'bg-gradient-to-r from-yellow-500 to-orange-500 shadow-lg' : 'bg-gray-200 hover:bg-gray-300') + '" onclick="setPaymentFilter(\'pending\')">';
+        html += '<div class="flex justify-between items-center"><div><p class="text-sm opacity-90 ' + (paymentFilter === 'pending' ? 'text-white' : 'text-gray-600') + '">Pending Requests</p><p class="text-3xl font-bold ' + (paymentFilter === 'pending' ? 'text-white' : 'text-yellow-600') + '">' + pending.length + '</p></div><i class="fas fa-clock text-4xl ' + (paymentFilter === 'pending' ? 'text-white' : 'text-yellow-500') + '"></i></div>';
+        html += paymentFilter === 'pending' ? '<p class="text-xs text-white/80 mt-2">▼ Currently viewing</p>' : '<p class="text-xs text-gray-400 mt-2">Click to view</p>';
+        html += '</div>';
+        
+        // Approved Button
+        html += '<div class="rounded-xl p-5 text-center cursor-pointer transition-all duration-300 transform hover:scale-105 ' + (paymentFilter === 'approved' ? 'bg-gradient-to-r from-green-500 to-emerald-500 shadow-lg' : 'bg-gray-200 hover:bg-gray-300') + '" onclick="setPaymentFilter(\'approved\')">';
+        html += '<div class="flex justify-between items-center"><div><p class="text-sm opacity-90 ' + (paymentFilter === 'approved' ? 'text-white' : 'text-gray-600') + '">Approved</p><p class="text-3xl font-bold ' + (paymentFilter === 'approved' ? 'text-white' : 'text-green-600') + '">' + approved.length + '</p></div><i class="fas fa-check-circle text-4xl ' + (paymentFilter === 'approved' ? 'text-white' : 'text-green-500') + '"></i></div>';
+        html += paymentFilter === 'approved' ? '<p class="text-xs text-white/80 mt-2">▼ Currently viewing</p>' : '<p class="text-xs text-gray-400 mt-2">Click to view approved</p>';
+        html += '</div>';
+        
+        // Rejected Button
+        html += '<div class="rounded-xl p-5 text-center cursor-pointer transition-all duration-300 transform hover:scale-105 ' + (paymentFilter === 'rejected' ? 'bg-gradient-to-r from-red-500 to-pink-500 shadow-lg' : 'bg-gray-200 hover:bg-gray-300') + '" onclick="setPaymentFilter(\'rejected\')">';
+        html += '<div class="flex justify-between items-center"><div><p class="text-sm opacity-90 ' + (paymentFilter === 'rejected' ? 'text-white' : 'text-gray-600') + '">Rejected</p><p class="text-3xl font-bold ' + (paymentFilter === 'rejected' ? 'text-white' : 'text-red-600') + '">' + rejected.length + '</p></div><i class="fas fa-times-circle text-4xl ' + (paymentFilter === 'rejected' ? 'text-white' : 'text-red-500') + '"></i></div>';
+        html += paymentFilter === 'rejected' ? '<p class="text-xs text-white/80 mt-2">▼ Currently viewing</p>' : '<p class="text-xs text-gray-400 mt-2">Click to view rejected</p>';
+        html += '</div>';
+        html += '</div>';
+        
+        html += '<div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">' + filterTitle + '</h3>';
+        html += '<table class="w-full border-collapse"><thead class="bg-gray-50">';
+        html += '<tr><th class="p-3 text-left">Hostel</th><th class="p-3 text-left">Amount</th><th class="p-3 text-left">Plan</th><th class="p-3 text-left">Method</th><th class="p-3 text-left">Date</th><th class="p-3 text-left">Status</th><th class="p-3 text-left">Actions</th></tr></thead><tbody>';
+        
+        for(let i = 0; i < filteredData.length; i++) {
+            let req = filteredData[i];
+            html += '<tr class="border-b hover:bg-gray-50"><td class="p-3 font-semibold">' + req.hostelName + '</td>';
+            html += '<td class="p-3 font-bold text-indigo-600">PKR ' + req.amount + '</td>';
+            html += '<td class="p-3 capitalize"><span class="px-2 py-0.5 rounded-full text-xs ' + (req.plan === 'monthly' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700') + '">' + req.plan + '</span></td>';
+            html += '<td class="p-3">' + req.paymentMethod + '</td>';
+            html += '<td class="p-3 text-sm text-gray-500">' + req.createdAt + '</td>';
+            html += '<td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs ' + (req.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : (req.status === 'approved' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700')) + ' capitalize">' + req.status + '</span></td>';
+            html += '<td class="p-3"><div class="flex gap-2">';
+            if(req.proofImage) html += '<button onclick="viewPaymentProof(' + req.id + ')" class="text-blue-600 hover:text-blue-800" title="View Proof"><i class="fas fa-image"></i></button>';
+            if(req.status === 'pending') {
+                html += '<button onclick="approvePayment(' + req.id + ')" class="text-green-600 hover:text-green-800" title="Approve"><i class="fas fa-check-circle"></i></button>';
+                html += '<button onclick="rejectPayment(' + req.id + ')" class="text-red-600 hover:text-red-800" title="Reject"><i class="fas fa-times-circle"></i></button>';
+            }
+            html += '</div></td></tr>';
+        }
+        if(filteredData.length === 0) {
+            html += '<tr><td colspan="7" class="text-center py-8 text-gray-500"><i class="fas fa-inbox text-4xl mb-2 block"></i>No ' + paymentFilter + ' payment requests found</td></tr>';
+        }
+        html += '</tbody>}</table></div>';
+        document.getElementById('pageContent').innerHTML = html;
+    }
+
+    // ========== NOTIFICATIONS PAGE ==========
+    function loadNotificationsPage() {
+        let html = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">';
+        html += '<div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-5 text-white"><div class="flex justify-between"><div><p class="text-sm">Messages</p><p class="text-2xl font-bold">' + notificationLogs.length + '</p></div><i class="fab fa-whatsapp text-3xl"></i></div></div>';
+        html += '<div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-5 text-white"><div class="flex justify-between"><div><p class="text-sm">Hostels</p><p class="text-2xl font-bold">' + hostels.length + '</p></div><i class="fas fa-building text-3xl"></i></div></div>';
+        html += '<div class="bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl p-5 text-white cursor-pointer" onclick="showPage(\'payments\')"><div class="flex justify-between"><div><p class="text-sm">Pending</p><p class="text-2xl font-bold">' + paymentRequests.filter(p => p.status === 'pending').length + '</p></div><i class="fas fa-clock text-3xl"></i></div></div></div>';
+        
+        html += '<div class="bg-white rounded-xl shadow-md p-4 mb-6"><h3 class="text-lg font-semibold mb-4">Send WhatsApp Message</h3>';
+        html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><select id="manualHostel" class="w-full p-2 border rounded-lg"><option value="">Select Hostel</option>';
+        for(let i = 0; i < hostels.length; i++) {
+            html += '<option value="' + hostels[i].id + '">' + hostels[i].name + ' (' + hostels[i].phone + ')</option>';
+        }
+        html += '</select><select id="msgTemplate" class="w-full p-2 border rounded-lg" onchange="applyMsgTemplate()"><option value="">Select Template</option><option value="reminder">💰 Payment Reminder</option><option value="expiry">⚠️ Expiry Alert</option><option value="welcome">🎉 Welcome</option></select></div>';
+        html += '<textarea id="manualMsg" rows="3" class="w-full p-2 border rounded-lg mb-3" placeholder="Type your message..."></textarea>';
+        html += '<button onclick="sendManualMessage()" class="w-full bg-green-600 text-white py-2 rounded-lg">Send WhatsApp</button></div>';
+        
+        html += '<div class="bg-white rounded-xl shadow-md p-4"><h3 class="text-lg font-semibold mb-4">Notification History</h3><div class="space-y-2 max-h-96 overflow-y-auto">';
+        for(let i = 0; i < notificationLogs.length; i++) {
+            let log = notificationLogs[i];
+            html += '<div class="border-b p-2 hover:bg-gray-50"><p class="text-xs text-gray-500">' + log.date + '</p><p class="text-sm font-semibold">🏨 ' + log.hostel + '</p><p class="text-xs">📱 To: ' + log.to + '</p><p class="text-sm">' + log.message + '</p><span class="text-xs text-green-600">✓ ' + log.status + '</span></div>';
+        }
+        if(notificationLogs.length === 0) html += '<p class="text-center py-8 text-gray-500">No messages yet</p>';
+        html += '</div></div>';
+        document.getElementById('pageContent').innerHTML = html;
+    }
+
+    function applyMsgTemplate() {
+        let t = document.getElementById('msgTemplate').value;
+        let msg = document.getElementById('manualMsg');
+        let templates = {
+            reminder: '💰 Payment Reminder - Your subscription payment is due. Please pay via ' + superAdmin.paymentMethods,
+            expiry: '⚠️ Expiry Alert - Your plan is about to expire. Please renew now.',
+            welcome: '🎉 Welcome to eHostel! You can now manage your hostel.'
+        };
+        if(templates[t]) msg.value = templates[t];
+        else msg.value = '';
+    }
+
+    function sendManualMessage() {
+        let hostelId = document.getElementById('manualHostel').value;
+        let message = document.getElementById('manualMsg').value;
+        if(!hostelId || !message) { showToast('Select hostel and enter message!', 'error'); return; }
+        let h = hostels.find(h => h.id == hostelId);
+        if(h) { sendWhatsAppMessage(h.phone, message, h.name); loadNotificationsPage(); }
+    }
+
+    // ========== SETTINGS PAGE ==========
+    function loadSettingsPage() {
+        let html = '<div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="bg-white rounded-xl shadow-md p-6"><h3 class="text-lg font-semibold mb-4">Profile Settings</h3>';
+        html += '<form id="profileForm" class="space-y-4"><input type="text" id="settingsName" placeholder="Full Name" class="w-full p-2 border rounded-lg" value="' + superAdmin.name + '">';
+        html += '<input type="email" id="settingsEmail" placeholder="Email" class="w-full p-2 border rounded-lg" value="' + superAdmin.email + '">';
+        html += '<input type="text" id="settingsBusiness" placeholder="Business Name" class="w-full p-2 border rounded-lg" value="' + superAdmin.businessName + '">';
+        html += '<input type="password" id="settingsPassword" placeholder="New Password" class="w-full p-2 border rounded-lg">';
+        html += '<button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg">Save Profile</button></form></div>';
+        
+        html += '<div class="bg-white rounded-xl shadow-md p-6"><h3 class="text-lg font-semibold mb-4">WhatsApp & Payment Settings</h3>';
+        html += '<form id="whatsappForm" class="space-y-4"><input type="tel" id="settingsWhatsapp" placeholder="Admin WhatsApp" class="w-full p-2 border rounded-lg" value="' + (superAdmin.adminWhatsapp || '') + '">';
+        html += '<input type="text" id="settingsPayments" placeholder="Payment Methods" class="w-full p-2 border rounded-lg" value="' + (superAdmin.paymentMethods || '') + '">';
+        html += '<button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg">Save Settings</button></form></div></div>';
+        document.getElementById('pageContent').innerHTML = html;
+        
+        document.getElementById('profileForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            superAdmin.name = document.getElementById('settingsName').value;
+            superAdmin.email = document.getElementById('settingsEmail').value;
+            superAdmin.businessName = document.getElementById('settingsBusiness').value;
+            let np = document.getElementById('settingsPassword').value;
+            if(np && np.length >= 4) superAdmin.password = np;
+            saveSuperAdmin();
+            document.getElementById('businessNameDisplay').innerHTML = superAdmin.businessName;
+            showToast('Profile saved!', 'success');
+        });
+        
+        document.getElementById('whatsappForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            superAdmin.adminWhatsapp = document.getElementById('settingsWhatsapp').value;
+            superAdmin.paymentMethods = document.getElementById('settingsPayments').value;
+            saveSuperAdmin();
+            showToast('WhatsApp settings saved!', 'success');
+        });
+    }
+
+    // ========== RENEW MODAL ==========
+    function openRenewModal(hostelId) {
+        let h = hostels.find(h => h.id === hostelId);
+        let amount = h.subscriptionPlan === 'monthly' ? 1000 : h.subscriptionPlan === 'yearly' ? 10000 : 0;
+        let html = '<div class="space-y-4"><div class="bg-purple-50 p-3 rounded-lg"><p class="font-bold">' + h.name + '</p><p class="text-sm">Renewal Amount: PKR ' + amount + '</p></div>';
+        html += '<select id="renewMethod" class="w-full p-2 border rounded-lg"><option>Easypaisa</option><option>Bank Transfer</option><option>JazzCash</option></select>';
+        html += '<input type="file" id="renewProof" accept="image/*" class="w-full p-2 border rounded-lg">';
+        html += '<button onclick="submitRenewal(' + h.id + ', ' + amount + ')" class="w-full bg-green-600 text-white py-2 rounded-lg mt-2">Submit Payment</button>';
+        html += '<button onclick="closeSendMessageModal()" class="w-full bg-gray-200 py-2 rounded-lg mt-2">Cancel</button></div>';
+        document.getElementById('sendMessageContent').innerHTML = html;
+        document.getElementById('sendMessageModal').classList.remove('hidden');
+    }
+
+    function submitRenewal(hostelId, amount) {
+        let h = hostels.find(h => h.id === hostelId);
+        let method = document.getElementById('renewMethod').value;
+        let file = document.getElementById('renewProof').files[0];
+        if(file) {
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                let newId = paymentRequests.length + 1;
+                paymentRequests.unshift({
+                    id: newId,
+                    hostelId: hostelId,
+                    hostelName: h.name,
+                    ownerName: h.ownerName,
+                    amount: amount,
+                    plan: h.subscriptionPlan,
+                    paymentMethod: method,
+                    status: 'pending',
+                    createdAt: new Date().toLocaleString(),
+                    proofImage: e.target.result
+                });
+                savePayments();
+                updateBadge();
+                closeSendMessageModal();
+                showToast('Payment request sent to Admin!', 'success');
+            };
+            reader.readAsDataURL(file);
+        } else { showToast('Please upload payment proof!', 'error'); }
+    }
+
+    // ========== WHATSAPP MODAL ==========
+    function openWhatsAppModal(hostelId) {
+        let h = hostels.find(h => h.id === hostelId);
+        let html = '<textarea id="whatsappMsg" rows="3" class="w-full p-2 border rounded-lg mb-3" placeholder="Type your message..."></textarea>';
+        html += '<button onclick="sendWhatsAppMsg(' + h.id + ')" class="w-full bg-green-600 text-white py-2 rounded-lg">Send Message</button>';
+        html += '<button onclick="closeSendMessageModal()" class="w-full bg-gray-200 py-2 rounded-lg mt-2">Cancel</button>';
+        document.getElementById('sendMessageContent').innerHTML = html;
+        document.getElementById('sendMessageModal').classList.remove('hidden');
+    }
+
+    function sendWhatsAppMsg(hostelId) {
+        let h = hostels.find(h => h.id === hostelId);
+        let msg = document.getElementById('whatsappMsg').value;
+        if(msg) { sendWhatsAppMessage(h.phone, msg, h.name); closeSendMessageModal(); }
+        else showToast('Enter message!', 'error');
+    }
+
+    // ========== VIEW HOSTEL DETAILS ==========
+    function viewHostel(id) {
+        let h = hostels.find(h => h.id === id);
+        if(!h) return;
+        let html = '<div class="space-y-3"><div class="border-b pb-2"><p class="text-xl font-bold text-indigo-600">' + h.name + '</p></div>';
+        html += '<div class="flex justify-between"><span class="text-gray-600">Owner:</span><span>' + h.ownerName + '</span></div>';
+        html += '<div class="flex justify-between"><span>Email:</span><span>' + h.email + '</span></div>';
+        html += '<div class="flex justify-between"><span>Phone:</span><span>' + h.phone + '</span></div>';
+        html += '<div class="flex justify-between"><span>Plan:</span><span class="capitalize">' + h.subscriptionPlan + '</span></div>';
+        html += '<div class="flex justify-between"><span>Status:</span><span class="px-2 py-0.5 rounded-full text-xs ' + (h.subscriptionStatus === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700') + '">' + h.subscriptionStatus + '</span></div>';
+        html += '<div class="flex gap-2 pt-3"><button onclick="closeModal(); openWhatsAppModal(' + h.id + ')" class="flex-1 bg-green-600 text-white py-2 rounded text-sm">Message</button>';
+        html += '<button onclick="closeModal(); openRenewModal(' + h.id + ')" class="flex-1 bg-purple-600 text-white py-2 rounded text-sm">Renew</button>';
+        html += '<button onclick="closeModal()" class="flex-1 bg-gray-200 py-2 rounded text-sm">Close</button></div></div>';
+        document.getElementById('modalContent').innerHTML = html;
+        document.getElementById('modalTitle').innerHTML = '🏨 ' + h.name;
+        document.getElementById('hostelModal').classList.remove('hidden');
+    }
+
+    function deleteHostelItem(id) { deleteId = id; document.getElementById('deleteModal').classList.remove('hidden'); }
+    function confirmDelete() { if(deleteId) { hostels = hostels.filter(h => h.id !== deleteId); saveHostels(); showToast('Hostel deleted!', 'success'); closeDeleteModal(); if(currentPage === 'dashboard') loadDashboard(); else if(currentPage === 'hostels') loadHostelsPage(); } }
+
+    // ========== PAGE NAVIGATION ==========
+    function showPage(page) {
+        currentPage = page;
+        let titles = { dashboard: 'Dashboard', hostels: 'Manage Hostels', addHostel: 'Add Hostel', subscriptions: 'Subscriptions', payments: 'Payment Requests', notifications: 'WhatsApp Alerts', settings: 'Settings' };
+        document.getElementById('pageTitle').innerHTML = titles[page];
+        document.getElementById('mobilePageTitle').innerHTML = titles[page];
+        closeSidebar();
+        if(page === 'dashboard') { currentFilter = 'all'; loadDashboard(); }
+        else if(page === 'hostels') loadHostelsPage();
+        else if(page === 'addHostel') loadAddHostelPage();
+        else if(page === 'subscriptions') loadSubscriptionsPage();
+        else if(page === 'payments') loadPaymentsPage();
+        else if(page === 'notifications') loadNotificationsPage();
+        else if(page === 'settings') loadSettingsPage();
+    }
+
+    function logout() { document.getElementById('dashboardPage').classList.add('hidden'); document.getElementById('setupPage').classList.remove('hidden'); }
+
+    // ========== INIT ==========
+    if(loadData() && superAdmin.isSetup) {
+        document.getElementById('setupPage').classList.add('hidden');
+        document.getElementById('dashboardPage').classList.remove('hidden');
+        document.getElementById('businessNameDisplay').innerHTML = superAdmin.businessName;
+        document.getElementById('currentDate').innerHTML = getCurrentDate();
+        document.getElementById('mobileDate').innerHTML = getCurrentDate();
+        updateBadge();
+        loadDashboard();
+    } else {
+        document.getElementById('setupPage').classList.remove('hidden');
+        document.getElementById('dashboardPage').classList.add('hidden');
+    }
+
+    // Expose functions
+    window.toggleSidebar = toggleSidebar;
+    window.closeSidebar = closeSidebar;
+    window.showPage = showPage;
+    window.logout = logout;
+    window.closeModal = closeModal;
+    window.closeDeleteModal = closeDeleteModal;
+    window.confirmDelete = confirmDelete;
+    window.viewHostel = viewHostel;
+    window.deleteHostelItem = deleteHostelItem;
+    window.setFilter = setFilter;
+    window.setPaymentFilter = setPaymentFilter;
+    window.setSubscriptionFilter = setSubscriptionFilter;
+    window.openWhatsAppModal = openWhatsAppModal;
+    window.closeSendMessageModal = closeSendMessageModal;
+    window.sendWhatsAppMsg = sendWhatsAppMsg;
+    window.openRenewModal = openRenewModal;
+    window.submitRenewal = submitRenewal;
+    window.approvePayment = approvePayment;
+    window.rejectPayment = rejectPayment;
+    window.viewPaymentProof = viewPaymentProof;
+    window.closePaymentProofModal = closePaymentProofModal;
+    window.sendManualMessage = sendManualMessage;
+    window.applyMsgTemplate = applyMsgTemplate;
+</script>
+</body>
+</html>
