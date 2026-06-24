@@ -34,242 +34,53 @@
                 display: flex;
                 flex-direction: column;
             }
-
-            .sidebar.open {
-                left: 0;
-            }
-
-            .overlay {
-                position: fixed;
-                inset: 0;
-                background: rgba(0, 0, 0, 0.5);
-                z-index: 999;
-                display: none;
-            }
-
-            .overlay.open {
-                display: block;
-            }
-
-            .main-content {
-                margin-left: 0 !important;
-                width: 100% !important;
-            }
-
-            .mobile-menu-btn {
-                display: block !important;
-                position: fixed;
-                top: 15px;
-                left: 15px;
-                z-index: 50;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 10px !important;
-            }
-
-            .hide-mobile {
-                display: none !important;
-            }
-
-            .table-container {
-                overflow-x: auto;
-            }
-
-            .table-container table {
-                min-width: 550px;
-            }
+            .sidebar.open { left: 0; }
+            .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
+            .overlay.open { display: block; }
+            .main-content { margin-left: 0 !important; width: 100% !important; }
+            .mobile-menu-btn { display: block !important; position: fixed; top: 15px; left: 15px; z-index: 50; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+            .hide-mobile { display: none !important; }
+            .table-container { overflow-x: auto; }
+            .table-container table { min-width: 550px; }
         }
 
         @media (min-width: 769px) {
-            .sidebar {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 280px;
-                height: 100%;
-                background: linear-gradient(135deg, #1a1a2e, #16213e);
-                overflow-y: auto;
-                z-index: 100;
-                display: flex;
-                flex-direction: column;
-            }
-
-            .main-content {
-                margin-left: 280px;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(4, 1fr) !important;
-                gap: 20px !important;
-            }
+            .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100%; background: linear-gradient(135deg, #1a1a2e, #16213e); overflow-y: auto; z-index: 100; display: flex; flex-direction: column; }
+            .main-content { margin-left: 280px; }
+            .stats-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 20px !important; }
         }
 
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-        }
+        .sidebar { display: flex; flex-direction: column; }
+        .sidebar-nav { flex: 1; padding-bottom: 20px; }
+        .sidebar-footer { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); padding: 16px 20px; }
+        .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 20px; margin: 4px 12px; border-radius: 12px; transition: all 0.2s ease; color: #e5e7eb; text-decoration: none; cursor: pointer; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); color: white; transform: translateX(4px); }
+        .nav-link.active { background: rgba(99,102,241,0.2); color: white; border-left: 3px solid #6366f1; }
+        .stat-card { transition: all 0.3s ease; cursor: pointer; }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15); }
+        .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+        .toast { position: fixed; bottom: 20px; right: 20px; padding: 12px 20px; border-radius: 12px; color: white; z-index: 2000; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .modal { animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .filter-card { cursor: pointer; transition: all 0.2s ease; }
+        .filter-card:hover { transform: translateY(-2px); }
+        .filter-active { border: 2px solid #6366f1; background: #eef2ff; }
+        .logo-circle { width: 50px; height: 50px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); overflow: hidden; }
+        .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .logo-preview { width: 100px; height: 100px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; margin: 0 auto; overflow: hidden; }
+        .logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .icon-option { transition: all 0.2s ease; cursor: pointer; }
+        .icon-option:hover { transform: scale(1.1); background: #e0e7ff; }
 
-        .sidebar-nav {
-            flex: 1;
-            padding-bottom: 20px;
-        }
-
-        .sidebar-footer {
-            margin-top: auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 16px 20px;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 20px;
-            margin: 4px 12px;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-            color: #e5e7eb;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .nav-link:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            transform: translateX(4px);
-        }
-
-        .nav-link.active {
-            background: rgba(99, 102, 241, 0.2);
-            color: white;
-            border-left: 3px solid #6366f1;
-        }
-
-        .stat-card {
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            padding: 12px 20px;
-            border-radius: 12px;
-            color: white;
-            z-index: 2000;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        .modal {
-            animation: fadeIn 0.2s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .filter-card {
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .filter-card:hover {
-            transform: translateY(-2px);
-        }
-
-        .filter-active {
-            border: 2px solid #6366f1;
-            background: #eef2ff;
-        }
-
-        /* Logo styles */
-        .logo-circle {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-        }
-
-        .logo-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .logo-preview {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 2.5rem;
-            margin: 0 auto;
-            overflow: hidden;
-        }
-
-        .logo-preview img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .icon-option {
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .icon-option:hover {
-            transform: scale(1.1);
-            background: #e0e7ff;
-        }
+        /* E-Slip Styles */
+        .e-slip { max-width: 450px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .e-slip-header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 20px; text-align: center; }
+        .e-slip-body { padding: 20px; }
+        .e-slip-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e5e7eb; }
+        .e-slip-footer { background: #f0fdf4; padding: 15px; text-align: center; border-top: 2px solid #22c55e; }
+        .status-paid { background: #22c55e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; display: inline-block; }
     </style>
 </head>
 
@@ -280,51 +91,24 @@
         <div id="sidebar" class="sidebar">
             <div class="p-5 border-b border-white/10">
                 <div class="flex items-center gap-3 mb-3">
-                    <div id="hostelLogo" class="logo-circle">
-                        <i class="fas fa-building text-white text-xl"></i>
-                    </div>
-                    <div>
-                        <p class="text-white font-semibold" id="hostelNameDisplay">Loading...</p>
-                        <p class="text-green-400 text-xs" id="planDisplay"></p>
-                    </div>
+                    <div id="hostelLogo" class="logo-circle"><i class="fas fa-building text-white text-xl"></i></div>
+                    <div><p class="text-white font-semibold" id="hostelNameDisplay">Loading...</p><p class="text-green-400 text-xs" id="planDisplay"></p></div>
                 </div>
-                <div id="hostelAddressDisplay" class="text-gray-400 text-xs mt-2 flex items-start gap-1">
-                    <i class="fas fa-map-marker-alt text-gray-500 text-xs mt-0.5"></i>
-                    <span>Address not set</span>
-                </div>
-                <div id="hostelPhoneDisplay" class="text-gray-400 text-xs mt-1 flex items-center gap-1">
-                    <i class="fas fa-phone text-gray-500 text-xs"></i>
-                    <span>Phone not set</span>
-                </div>
-                <div id="hostelEmailDisplay" class="text-gray-400 text-xs mt-1 flex items-center gap-1">
-                    <i class="fas fa-envelope text-gray-500 text-xs"></i>
-                    <span>Email not set</span>
-                </div>
+                <div id="hostelAddressDisplay" class="text-gray-400 text-xs mt-2 flex items-start gap-1"><i class="fas fa-map-marker-alt text-gray-500 text-xs mt-0.5"></i><span>Address not set</span></div>
+                <div id="hostelPhoneDisplay" class="text-gray-400 text-xs mt-1 flex items-center gap-1"><i class="fas fa-phone text-gray-500 text-xs"></i><span>Phone not set</span></div>
+                <div id="hostelEmailDisplay" class="text-gray-400 text-xs mt-1 flex items-center gap-1"><i class="fas fa-envelope text-gray-500 text-xs"></i><span>Email not set</span></div>
             </div>
-
             <nav class="sidebar-nav mt-2">
-                <a href="#" onclick="showPage('dashboard'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fas fa-tachometer-alt"></i> Dashboard</a>
-                <a href="#" onclick="showPage('students'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fas fa-users"></i> Students</a>
-                <a href="#" onclick="showPage('rooms'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fas fa-door-open"></i> Rooms</a>
-                <a href="#" onclick="showPage('roomStudents'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fas fa-eye"></i> Room-wise Students</a>
-                <a href="#" onclick="showPage('fee'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fas fa-money-bill"></i> Fee Management</a>
-                <a href="#" onclick="showPage('whatsapp'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fab fa-whatsapp"></i> WhatsApp</a>
-                <a href="#" onclick="showPage('reports'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fas fa-chart-bar"></i> Reports</a>
-                <a href="#" onclick="showPage('settings'); closeSidebar(); return false;" class="nav-link"><i
-                        class="fas fa-cog"></i> Settings</a>
+                <a href="#" onclick="showPage('dashboard'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#" onclick="showPage('students'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-users"></i> Students</a>
+                <a href="#" onclick="showPage('rooms'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-door-open"></i> Rooms</a>
+                <a href="#" onclick="showPage('roomStudents'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-eye"></i> Room-wise Students</a>
+                <a href="#" onclick="showPage('fee'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-money-bill"></i> Fee Management</a>
+                <a href="#" onclick="showPage('whatsapp'); closeSidebar(); return false;" class="nav-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="#" onclick="showPage('reports'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="#" onclick="showPage('settings'); closeSidebar(); return false;" class="nav-link"><i class="fas fa-cog"></i> Settings</a>
             </nav>
-
-            <div class="sidebar-footer">
-                <button onclick="logout()" class="nav-link text-red-400 hover:text-red-300 w-full"><i
-                        class="fas fa-sign-out-alt"></i> Logout</button>
-            </div>
+            <div class="sidebar-footer"><button onclick="logout()" class="nav-link text-red-400 hover:text-red-300 w-full"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
         </div>
 
         <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
@@ -332,36 +116,14 @@
         <!-- Main Content -->
         <div class="main-content min-h-screen bg-gray-100">
             <div class="mobile-header lg:hidden p-3 bg-white shadow-md sticky top-0 z-40">
-                <button onclick="toggleSidebar()"
-                    class="mobile-menu-btn bg-blue-600 text-white p-3 rounded-xl shadow-lg">
-                    <i class="fas fa-bars text-xl"></i> Menu
-                </button>
+                <button onclick="toggleSidebar()" class="mobile-menu-btn bg-blue-600 text-white p-3 rounded-xl shadow-lg"><i class="fas fa-bars text-xl"></i> Menu</button>
                 <h1 class="text-center text-lg font-semibold text-gray-800 mt-2" id="mobilePageTitle">Dashboard</h1>
-                <div class="flex justify-center gap-3 mt-2">
-                    <span class="text-xs text-gray-500" id="mobileDate"></span>
-                    <span class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full"><i
-                            class="fas fa-check-circle"></i> Active</span>
-                </div>
+                <div class="flex justify-center gap-3 mt-2"><span class="text-xs text-gray-500" id="mobileDate"></span><span class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full"><i class="fas fa-check-circle"></i> Active</span></div>
             </div>
-
             <header class="hidden lg:flex bg-white shadow-md px-6 py-4 justify-between items-center sticky top-0 z-30">
-                <div class="flex items-center gap-3">
-                    <div id="desktopLogo"
-                        class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white overflow-hidden">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-semibold text-gray-800" id="pageTitle">Dashboard</h1>
-                        <p class="text-xs text-gray-500" id="desktopHostelName"></p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <span class="text-sm text-gray-500" id="currentDate"></span>
-                    <span class="text-sm bg-green-100 text-green-600 px-3 py-1 rounded-full"><i
-                            class="fas fa-check-circle"></i> Active</span>
-                </div>
+                <div class="flex items-center gap-3"><div id="desktopLogo" class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white overflow-hidden"><i class="fas fa-building"></i></div><div><h1 class="text-xl font-semibold text-gray-800" id="pageTitle">Dashboard</h1><p class="text-xs text-gray-500" id="desktopHostelName"></p></div></div>
+                <div class="flex items-center gap-4"><span class="text-sm text-gray-500" id="currentDate"></span><span class="text-sm bg-green-100 text-green-600 px-3 py-1 rounded-full"><i class="fas fa-check-circle"></i> Active</span></div>
             </header>
-
             <div class="p-6" id="pageContent"></div>
         </div>
     </div>
@@ -369,115 +131,48 @@
     <!-- Logo Modal -->
     <div id="logoModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 modal max-h-[85vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-xl font-bold">Update Hostel Logo</h3>
-                <button onclick="closeLogoModal()" class="text-gray-500 hover:text-gray-700"><i
-                        class="fas fa-times text-xl"></i></button>
-            </div>
+            <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold">Update Hostel Logo</h3><button onclick="closeLogoModal()" class="text-gray-500 hover:text-gray-700"><i class="fas fa-times text-xl"></i></button></div>
+            <div class="text-center mb-4"><div id="logoPreview" class="logo-preview mx-auto mb-3"><i class="fas fa-building text-4xl"></i></div><p class="text-sm text-gray-500">Current logo preview</p></div>
+            <div class="mb-5"><label class="block font-semibold mb-2">📷 Upload Image (JPG, PNG, GIF)</label><input type="file" id="logoUpload" accept="image/jpeg,image/png,image/gif,image/jpg" class="w-full p-2 border rounded-lg"><p class="text-xs text-gray-500 mt-1">Max size: 1MB. Recommended: 200x200px square image</p><button onclick="uploadLogo()" class="mt-2 w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition"><i class="fas fa-upload"></i> Upload Logo</button></div>
+            <div class="relative my-4"><div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-300"></div></div><div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-gray-500">OR</span></div></div>
+            <div><p class="font-semibold mb-2">🎨 Choose an Icon:</p><div class="grid grid-cols-4 gap-2">
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-building')"><i class="fas fa-building text-xl text-blue-600"></i></div>
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-hotel')"><i class="fas fa-hotel text-xl text-green-600"></i></div>
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-home')"><i class="fas fa-home text-xl text-orange-600"></i></div>
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-school')"><i class="fas fa-school text-xl text-purple-600"></i></div>
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-university')"><i class="fas fa-university text-xl text-indigo-600"></i></div>
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-bed')"><i class="fas fa-bed text-xl text-teal-600"></i></div>
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-users')"><i class="fas fa-users text-xl text-pink-600"></i></div>
+                <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option" onclick="selectIcon('fas fa-crown')"><i class="fas fa-crown text-xl text-yellow-600"></i></div>
+            </div></div>
+            <button onclick="closeLogoModal()" class="w-full bg-gray-200 py-2 rounded-lg mt-4 hover:bg-gray-300">Close</button>
+        </div>
+    </div>
 
-            <div class="text-center mb-4">
-                <div id="logoPreview" class="logo-preview mx-auto mb-3">
-                    <i class="fas fa-building text-4xl"></i>
-                </div>
-                <p class="text-sm text-gray-500">Current logo preview</p>
+    <!-- E-Slip Modal -->
+    <div id="eSlipModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full modal max-h-[85vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white p-4 border-b flex justify-between items-center">
+                <h3 class="text-xl font-bold">Payment Receipt</h3>
+                <button onclick="closeESlipModal()" class="text-gray-400"><i class="fas fa-times text-xl"></i></button>
             </div>
-
-            <!-- Upload Image Option -->
-            <div class="mb-5">
-                <label class="block font-semibold mb-2">📷 Upload Image (JPG, PNG, GIF)</label>
-                <input type="file" id="logoUpload" accept="image/jpeg,image/png,image/gif,image/jpg"
-                    class="w-full p-2 border rounded-lg">
-                <p class="text-xs text-gray-500 mt-1">Max size: 1MB. Recommended: 200x200px square image</p>
-                <button onclick="uploadLogo()"
-                    class="mt-2 w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
-                    <i class="fas fa-upload"></i> Upload Logo
-                </button>
+            <div id="eSlipContent" class="p-4"></div>
+            <div class="p-4 border-t flex gap-2">
+                <button onclick="printESlip()" class="flex-1 bg-blue-600 text-white py-2 rounded-lg"><i class="fas fa-print"></i> Print</button>
+                <button onclick="shareESlipOnWhatsApp()" class="flex-1 bg-green-600 text-white py-2 rounded-lg"><i class="fab fa-whatsapp"></i> WhatsApp</button>
             </div>
-
-            <!-- OR Divider -->
-            <div class="relative my-4">
-                <div class="absolute inset-0 flex items-center">
-                    <div class="w-full border-t border-gray-300"></div>
-                </div>
-                <div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-gray-500">OR</span>
-                </div>
-            </div>
-
-            <!-- Icon Selection -->
-            <div>
-                <p class="font-semibold mb-2">🎨 Choose an Icon:</p>
-                <div class="grid grid-cols-4 gap-2">
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-building')"><i class="fas fa-building text-xl text-blue-600"></i>
-                    </div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-hotel')"><i class="fas fa-hotel text-xl text-green-600"></i></div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-home')"><i class="fas fa-home text-xl text-orange-600"></i></div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-school')"><i class="fas fa-school text-xl text-purple-600"></i>
-                    </div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-university')"><i
-                            class="fas fa-university text-xl text-indigo-600"></i></div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-bed')"><i class="fas fa-bed text-xl text-teal-600"></i></div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-users')"><i class="fas fa-users text-xl text-pink-600"></i></div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-crown')"><i class="fas fa-crown text-xl text-yellow-600"></i></div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-star')"><i class="fas fa-star text-xl text-amber-600"></i></div>
-                    <div class="bg-gray-100 p-3 rounded-lg text-center cursor-pointer icon-option"
-                        onclick="selectIcon('fas fa-heart')"><i class="fas fa-heart text-xl text-red-600"></i></div>
-                </div>
-            </div>
-
-            <button onclick="closeLogoModal()"
-                class="w-full bg-gray-200 py-2 rounded-lg mt-4 hover:bg-gray-300">Close</button>
         </div>
     </div>
 
     <!-- Other Modals -->
-    <div id="studentModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 modal max-h-[80vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-xl font-bold" id="modalTitle">Student Details</h3><button onclick="closeStudentModal()"
-                    class="text-gray-400"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div id="modalContent"></div>
-        </div>
-    </div>
-    <div id="paymentModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 modal">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-xl font-bold">Collect Fee Payment</h3><button onclick="closePaymentModal()"
-                    class="text-gray-400"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div id="paymentModalContent"></div>
-        </div>
-    </div>
-    <div id="roomModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 modal">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-xl font-bold" id="roomModalTitle">Add Room</h3><button onclick="closeRoomModal()"
-                    class="text-gray-400"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div id="roomModalContent"></div>
-        </div>
-    </div>
-    <div id="monthlyModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 modal max-h-[85vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-xl font-bold">Monthly Fee History</h3><button onclick="closeMonthlyModal()"
-                    class="text-gray-400"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div id="monthlyModalContent"></div>
-        </div>
-    </div>
+    <div id="studentModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-md w-full p-6 modal max-h-[80vh] overflow-y-auto"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold" id="modalTitle">Student Details</h3><button onclick="closeStudentModal()" class="text-gray-400"><i class="fas fa-times text-xl"></i></button></div><div id="modalContent"></div></div></div>
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-md w-full p-6 modal"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold">Collect Fee Payment</h3><button onclick="closePaymentModal()" class="text-gray-400"><i class="fas fa-times text-xl"></i></button></div><div id="paymentModalContent"></div></div></div>
+    <div id="roomModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-md w-full p-6 modal"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold" id="roomModalTitle">Add Room</h3><button onclick="closeRoomModal()" class="text-gray-400"><i class="fas fa-times text-xl"></i></button></div><div id="roomModalContent"></div></div></div>
+    <div id="monthlyModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-4xl w-full p-6 modal max-h-[85vh] overflow-y-auto"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold">Monthly Fee History</h3><button onclick="closeMonthlyModal()" class="text-gray-400"><i class="fas fa-times text-xl"></i></button></div><div id="monthlyModalContent"></div></div></div>
 
     <script>
         let currentHostel = null;
+        let currentSlipData = null;
         let roomTypes = [
             { id: 1, name: "1 Seater", monthlyFee: 12000, capacity: 1 },
             { id: 2, name: "2 Seater", monthlyFee: 8000, capacity: 2 },
@@ -499,39 +194,83 @@
             setTimeout(() => t.remove(), 3000);
         }
 
-        // ========== LOGO FUNCTIONS (Working) ==========
+        // ========== E-SLIP FUNCTIONS ==========
+        function generateESlip(student, paymentDetails) {
+            const hostel = currentHostel;
+            const receiptNo = `RCP-${Date.now()}`;
+            const room = hostel.rooms.find(r => r.id === student.roomId);
+            const roomType = roomTypes.find(rt => rt.id === room?.roomTypeId);
+            const roomName = room ? `${room.roomNumber} (${roomType?.name || 'Custom'})` : 'Not Assigned';
+            let logoHtml = '';
+            if (hostel.logoType === 'image' && hostel.logoImage) {
+                logoHtml = `<img src="${hostel.logoImage}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">`;
+            } else {
+                let iconClass = hostel.logoIcon || 'fas fa-building';
+                logoHtml = `<i class="${iconClass}" style="font-size: 32px; margin-bottom: 10px;"></i>`;
+            }
+            return `<div class="e-slip" id="printableSlip"><div class="e-slip-header"><div>${logoHtml}</div><h2 style="margin:5px 0;font-size:20px;">${hostel.name}</h2><p style="margin:2px 0;font-size:11px;">${hostel.address || 'Address not set'}</p><p style="margin:2px 0;font-size:11px;">📞 ${hostel.phone || 'N/A'} | ✉️ ${hostel.email || 'N/A'}</p></div><div class="e-slip-body"><div style="text-align:center;margin-bottom:15px;"><span class="status-paid">✓ PAYMENT RECEIPT</span></div><div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:15px;"><div class="e-slip-row"><span>Receipt No:</span><span>${receiptNo}</span></div><div class="e-slip-row"><span>Date:</span><span>${new Date().toLocaleString()}</span></div></div><h4 style="margin:10px 0 5px;">🏠 Student Details</h4><div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:15px;"><div class="e-slip-row"><span>Student ID:</span><span><b>${student.id}</b></span></div><div class="e-slip-row"><span>Name:</span><span>${student.name}</span></div><div class="e-slip-row"><span>Father Name:</span><span>${student.fatherName || '-'}</span></div><div class="e-slip-row"><span>Room:</span><span>${roomName}</span></div><div class="e-slip-row"><span>Mobile:</span><span>${student.mobile}</span></div></div><h4 style="margin:10px 0 5px;">💰 Payment Details</h4><div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:15px;"><div class="e-slip-row"><span>Month:</span><span>${paymentDetails.month}</span></div><div class="e-slip-row"><span>Payment Method:</span><span>${paymentDetails.method}</span></div><div class="e-slip-row"><span>Transaction ID:</span><span class="font-mono">${paymentDetails.transId || 'N/A'}</span></div></div><div class="e-slip-footer"><div style="font-size:18px;font-weight:bold;">Total Paid: PKR ${paymentDetails.amount.toLocaleString()}</div><div style="margin-top:5px;">✅ Payment Status: PAID</div></div><div style="text-align:center;margin-top:15px;font-size:11px;color:#94a3b8;">Thank you for choosing ${hostel.name}!<br>This is a computer generated receipt.</div></div></div>`;
+        }
+        
+        function showESlip(student, paymentDetails) {
+            currentSlipData = { student, paymentDetails };
+            document.getElementById('eSlipContent').innerHTML = generateESlip(student, paymentDetails);
+            document.getElementById('eSlipModal').classList.remove('hidden');
+        }
+        
+        function closeESlipModal() { document.getElementById('eSlipModal').classList.add('hidden'); }
+        
+        function printESlip() {
+            const printContent = document.getElementById('printableSlip').outerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write('<html><head><title>Payment Receipt - ' + currentHostel.name + '</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>body{font-family:sans-serif;padding:20px;}.e-slip{max-width:450px;margin:0 auto;background:white;border-radius:16px;overflow:hidden;}.e-slip-header{background:linear-gradient(135deg,#1a1a2e,#16213e);color:white;padding:20px;text-align:center;}.e-slip-body{padding:20px;}.e-slip-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ccc;}.e-slip-footer{background:#f0fdf4;padding:15px;text-align:center;border-top:2px solid #22c55e;}.status-paid{background:#22c55e;color:white;padding:4px 12px;border-radius:20px;font-size:12px;display:inline-block;}</style></head><body>' + printContent + '</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function shareESlipOnWhatsApp() {
+            if (!currentSlipData) return;
+            const { student, paymentDetails } = currentSlipData;
+            const message = `🏠 *${currentHostel.name}* - Payment Receipt\n\n` +
+                           `*Receipt No:* RCP-${Date.now()}\n` +
+                           `*Date:* ${new Date().toLocaleString()}\n\n` +
+                           `━━━━━━━━━━━━━━━━━━━━\n` +
+                           `*STUDENT DETAILS*\n` +
+                           `━━━━━━━━━━━━━━━━━━━━\n` +
+                           `*Name:* ${student.name}\n` +
+                           `*ID:* ${student.id}\n` +
+                           `*Father:* ${student.fatherName || '-'}\n` +
+                           `*Room:* ${getRoomNumber(student.roomId)}\n` +
+                           `*Mobile:* ${student.mobile}\n\n` +
+                           `━━━━━━━━━━━━━━━━━━━━\n` +
+                           `*PAYMENT DETAILS*\n` +
+                           `━━━━━━━━━━━━━━━━━━━━\n` +
+                           `*Month:* ${paymentDetails.month}\n` +
+                           `*Amount:* PKR ${paymentDetails.amount.toLocaleString()}\n` +
+                           `*Method:* ${paymentDetails.method}\n` +
+                           `*Transaction ID:* ${paymentDetails.transId || 'N/A'}\n\n` +
+                           `━━━━━━━━━━━━━━━━━━━━\n` +
+                           `*STATUS:* ✅ PAID\n` +
+                           `━━━━━━━━━━━━━━━━━━━━\n\n` +
+                           `Thank you for choosing ${currentHostel.name}!\n` +
+                           `📱 *eHostel - Hostel Management System*`;
+            const whatsappUrl = `https://wa.me/${student.mobile}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            showToast(`📱 Receipt sent to ${student.name} on WhatsApp`, 'success');
+        }
+
+        // ========== LOGO FUNCTIONS ==========
         function updateLogoDisplay() {
             let sidebarLogo = document.getElementById('hostelLogo');
             let desktopLogo = document.getElementById('desktopLogo');
             let previewLogo = document.getElementById('logoPreview');
             let settingsPreview = document.getElementById('settingsLogoPreview');
-
             let logoHtml = '';
-            if (currentHostel?.logoType === 'image' && currentHostel.logoImage) {
-                logoHtml = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover">`;
-            } else {
-                let iconClass = currentHostel?.logoIcon || 'fas fa-building';
-                logoHtml = `<i class="${iconClass} text-white text-xl"></i>`;
-            }
-
+            if (currentHostel?.logoType === 'image' && currentHostel.logoImage) { logoHtml = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover">`; } 
+            else { let iconClass = currentHostel?.logoIcon || 'fas fa-building'; logoHtml = `<i class="${iconClass} text-white text-xl"></i>`; }
             if (sidebarLogo) sidebarLogo.innerHTML = logoHtml;
             if (desktopLogo) desktopLogo.innerHTML = logoHtml;
-            if (previewLogo) {
-                if (currentHostel?.logoType === 'image' && currentHostel.logoImage) {
-                    previewLogo.innerHTML = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover">`;
-                } else {
-                    let iconClass = currentHostel?.logoIcon || 'fas fa-building';
-                    previewLogo.innerHTML = `<i class="${iconClass} text-4xl"></i>`;
-                }
-            }
-            if (settingsPreview) {
-                if (currentHostel?.logoType === 'image' && currentHostel.logoImage) {
-                    settingsPreview.innerHTML = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover rounded-full">`;
-                } else {
-                    let iconClass = currentHostel?.logoIcon || 'fas fa-building';
-                    settingsPreview.innerHTML = `<i class="${iconClass} text-white text-2xl"></i>`;
-                }
-            }
+            if (previewLogo) { if (currentHostel?.logoType === 'image' && currentHostel.logoImage) { previewLogo.innerHTML = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover">`; } else { let iconClass = currentHostel?.logoIcon || 'fas fa-building'; previewLogo.innerHTML = `<i class="${iconClass} text-4xl"></i>`; } }
+            if (settingsPreview) { if (currentHostel?.logoType === 'image' && currentHostel.logoImage) { settingsPreview.innerHTML = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover rounded-full">`; } else { let iconClass = currentHostel?.logoIcon || 'fas fa-building'; settingsPreview.innerHTML = `<i class="${iconClass} text-white text-2xl"></i>`; } }
         }
 
         function selectIcon(iconClass) {
@@ -550,14 +289,8 @@
             let fileInput = document.getElementById('logoUpload');
             let file = fileInput.files[0];
             if (file) {
-                if (file.size > 1024 * 1024) {
-                    showToast('File size too large! Max 1MB', 'error');
-                    return;
-                }
-                if (!file.type.match('image.*')) {
-                    showToast('Please select an image file!', 'error');
-                    return;
-                }
+                if (file.size > 1024 * 1024) { showToast('File size too large! Max 1MB', 'error'); return; }
+                if (!file.type.match('image.*')) { showToast('Please select an image file!', 'error'); return; }
                 let reader = new FileReader();
                 reader.onload = function (e) {
                     if (currentHostel) {
@@ -572,16 +305,10 @@
                     }
                 };
                 reader.readAsDataURL(file);
-            } else {
-                showToast('Please select a file first!', 'error');
-            }
+            } else { showToast('Please select a file first!', 'error'); }
         }
 
-        function openLogoModal() {
-            updateLogoDisplay();
-            document.getElementById('logoUpload').value = '';
-            document.getElementById('logoModal').classList.remove('hidden');
-        }
+        function openLogoModal() { updateLogoDisplay(); document.getElementById('logoUpload').value = ''; document.getElementById('logoModal').classList.remove('hidden'); }
         function closeLogoModal() { document.getElementById('logoModal').classList.add('hidden'); }
 
         // ========== DATA FUNCTIONS ==========
@@ -594,22 +321,13 @@
                 let hostels = JSON.parse(localStorage.getItem('ehostel_hostels') || '[]');
                 let updated = hostels.find(h => h.id === currentHostel.id);
                 if (updated) currentHostel = updated;
-                if (!currentHostel.logoType) {
-                    currentHostel.logoType = 'icon';
-                    currentHostel.logoIcon = 'fas fa-building';
-                    saveHostelData();
-                }
+                if (!currentHostel.logoType) { currentHostel.logoType = 'icon'; currentHostel.logoIcon = 'fas fa-building'; saveHostelData(); }
                 document.getElementById('hostelNameDisplay').innerHTML = currentHostel.name;
                 document.getElementById('desktopHostelName').innerHTML = currentHostel.name;
                 document.getElementById('planDisplay').innerHTML = `Plan: ${currentHostel.subscriptionPlan}`;
-
-                let addressSpan = document.querySelector('#hostelAddressDisplay span');
-                if (addressSpan) addressSpan.innerHTML = currentHostel.address || 'Address not set';
-                let phoneSpan = document.querySelector('#hostelPhoneDisplay span');
-                if (phoneSpan) phoneSpan.innerHTML = currentHostel.phone || 'Phone not set';
-                let emailSpan = document.querySelector('#hostelEmailDisplay span');
-                if (emailSpan) emailSpan.innerHTML = currentHostel.email || 'Email not set';
-
+                let addressSpan = document.querySelector('#hostelAddressDisplay span'); if (addressSpan) addressSpan.innerHTML = currentHostel.address || 'Address not set';
+                let phoneSpan = document.querySelector('#hostelPhoneDisplay span'); if (phoneSpan) phoneSpan.innerHTML = currentHostel.phone || 'Phone not set';
+                let emailSpan = document.querySelector('#hostelEmailDisplay span'); if (emailSpan) emailSpan.innerHTML = currentHostel.email || 'Email not set';
                 updateLogoDisplay();
                 return true;
             }
@@ -620,11 +338,7 @@
         function saveHostelData() {
             let hostels = JSON.parse(localStorage.getItem('ehostel_hostels') || '[]');
             let index = hostels.findIndex(h => h.id === currentHostel.id);
-            if (index !== -1) {
-                hostels[index] = currentHostel;
-                localStorage.setItem('ehostel_hostels', JSON.stringify(hostels));
-                localStorage.setItem('ehostel_current_hostel', JSON.stringify(currentHostel));
-            }
+            if (index !== -1) { hostels[index] = currentHostel; localStorage.setItem('ehostel_hostels', JSON.stringify(hostels)); localStorage.setItem('ehostel_current_hostel', JSON.stringify(currentHostel)); }
         }
 
         function getRoomFee(room) { if (room.customFee) return room.customFee; let rt = roomTypes.find(r => r.id === room.roomTypeId); return rt ? rt.monthlyFee : 0; }
@@ -650,111 +364,138 @@
             let collection = students.filter(s => s.monthlyFeeStatus?.[cm] === 'paid').reduce((sum, s) => sum + s.monthlyFee, 0);
             let totalSecurity = students.reduce((sum, s) => sum + (s.securityFee || 0), 0);
             let refunded = students.filter(s => s.securityFeeRefunded).reduce((sum, s) => sum + (s.securityFee || 0), 0);
-
-            let html = `<div class="stats-grid grid gap-4 mb-6">
-            <div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Total Students</p><p class="text-2xl font-bold">${total}</p></div><i class="fas fa-users text-3xl text-blue-500"></i></div></div>
-            <div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">${cm} Paid</p><p class="text-2xl font-bold text-green-600">${paid}</p></div><i class="fas fa-calendar-check text-3xl text-green-500"></i></div></div>
-            <div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Collection</p><p class="text-2xl font-bold text-yellow-600">PKR ${collection}</p></div><i class="fas fa-chart-line text-3xl text-yellow-500"></i></div></div>
-            <div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Pending Security</p><p class="text-2xl font-bold text-red-600">PKR ${totalSecurity - refunded}</p></div><i class="fas fa-shield-alt text-3xl text-purple-500"></i></div></div>
-        </div>
-        <div class="bg-white rounded-xl shadow-md p-4 mb-6"><div class="flex flex-col sm:flex-row justify-between gap-3 mb-4"><h3 class="text-lg font-semibold">Quick Actions</h3><button onclick="openMonthlyHistory()" class="bg-purple-600 text-white px-3 py-1.5 rounded-lg text-sm"><i class="fas fa-calendar-alt"></i> Monthly History</button></div>
-        <div class="flex flex-col sm:flex-row gap-3"><input type="number" id="searchStudentId" placeholder="Enter Student ID" class="flex-1 px-3 py-2 border rounded-lg"><button onclick="searchStudent()" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm">Search & Pay</button></div><div id="searchResult" class="hidden mt-4"></div></div>
-        <div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">${cm} Fee Status</h3>
-            <div class="table-container">
-                <table class="w-full border-collapse">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="p-2">ID</th>
-                            <th class="p-2">Name</th>
-                            <th class="p-2 hide-mobile">Room</th>
-                            <th class="p-2">Status</th>
-                            <th class="p-2">Action</th>
-                            </tr>
-                            </thead>
-                            <tbody>${students.map(s => `<tr class="border-b">
-                                <td class="p-2 font-bold text-blue-600">${s.id}<td class="p-2">${s.name}<td class="p-2 hide-mobile">${getRoomNumber(s.roomId)}<td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs ${s.monthlyFeeStatus?.[cm] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[cm] === 'paid' ? 'PAID' : 'UNPAID'}</span><td class="p-2">${s.monthlyFeeStatus?.[cm] !== 'paid' ? `<button onclick="openPaymentModal(${s.id})" class="bg-green-600 text-white px-2 py-1 rounded text-xs">Pay</button>` : '<span class="text-green-600">✓</span>'}</td>`).join('')}
-                                </tbody>
-                                </div>
-                                </div>`;
+            let html = `<div class="stats-grid grid gap-4 mb-6"><div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Total Students</p><p class="text-2xl font-bold">${total}</p></div><i class="fas fa-users text-3xl text-blue-500"></i></div></div><div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">${cm} Paid</p><p class="text-2xl font-bold text-green-600">${paid}</p></div><i class="fas fa-calendar-check text-3xl text-green-500"></i></div></div><div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Collection</p><p class="text-2xl font-bold text-yellow-600">PKR ${collection}</p></div><i class="fas fa-chart-line text-3xl text-yellow-500"></i></div></div><div class="bg-white rounded-xl shadow-md p-4 stat-card"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Pending Security</p><p class="text-2xl font-bold text-red-600">PKR ${totalSecurity - refunded}</p></div><i class="fas fa-shield-alt text-3xl text-purple-500"></i></div></div></div><div class="bg-white rounded-xl shadow-md p-4 mb-6"><div class="flex flex-col sm:flex-row justify-between gap-3 mb-4"><h3 class="text-lg font-semibold">Quick Actions</h3><button onclick="openMonthlyHistory()" class="bg-purple-600 text-white px-3 py-1.5 rounded-lg text-sm"><i class="fas fa-calendar-alt"></i> Monthly History</button></div><div class="flex flex-col sm:flex-row gap-3"><input type="number" id="searchStudentId" placeholder="Enter Student ID" class="flex-1 px-3 py-2 border rounded-lg"><button onclick="searchStudent()" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm">Search & Pay</button></div><div id="searchResult" class="hidden mt-4"></div></div><div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">${cm} Fee Status</h3><div class="table-container"><table class="w-full border-collapse"><thead class="bg-gray-50"><tr><th class="p-2">ID</th><th class="p-2">Name</th><th class="p-2 hide-mobile">Room</th><th class="p-2">Status</th><th class="p-2">Action</th></tr></thead><tbody>${students.map(s => `<tr class="border-b"><td class="p-2 font-bold text-blue-600">${s.id}<td class="p-2">${s.name}<td class="p-2 hide-mobile">${getRoomNumber(s.roomId)}<td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs ${s.monthlyFeeStatus?.[cm] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[cm] === 'paid' ? 'PAID' : 'UNPAID'}</span><td class="p-2">${s.monthlyFeeStatus?.[cm] !== 'paid' ? `<button onclick="openPaymentModal(${s.id})" class="bg-green-600 text-white px-2 py-1 rounded text-xs">Pay</button>` : '<span class="text-green-600">✓</span>'}`).join('')}</tbody>}</div></div>`;
             document.getElementById('pageContent').innerHTML = html;
         }
 
+        // UPDATED SEARCH FUNCTION
         function searchStudent() {
             let id = parseInt(document.getElementById('searchStudentId').value);
             let student = currentHostel.students.find(s => s.id === id);
             let div = document.getElementById('searchResult');
+            let cm = getCurrentMonth();
+            
             if (student) {
-                div.innerHTML = `<div class="bg-blue-50 p-3 rounded-lg"><p class="font-semibold">${student.name}</p><p class="text-sm">ID: ${student.id} | Room: ${getRoomNumber(student.roomId)} | Fee: PKR ${student.monthlyFee}</p><button onclick="openPaymentModal(${student.id})" class="mt-2 bg-green-600 text-white px-3 py-1 rounded text-sm">Pay Now</button></div>`;
+                let feeStatus = student.monthlyFeeStatus?.[cm];
+                let statusText = '';
+                let statusColor = '';
+                let showPayButton = false;
+                
+                if (feeStatus === 'paid') {
+                    statusText = '✅ PAID';
+                    statusColor = 'text-green-600 bg-green-100';
+                    showPayButton = false;
+                } else if (feeStatus === 'unpaid') {
+                    statusText = '❌ UNPAID';
+                    statusColor = 'text-red-600 bg-red-100';
+                    showPayButton = true;
+                } else {
+                    statusText = '⏳ PENDING';
+                    statusColor = 'text-yellow-600 bg-yellow-100';
+                    showPayButton = true;
+                }
+                
+                div.innerHTML = `
+                    <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="font-bold text-lg text-gray-800">${student.name}</p>
+                                <p class="text-sm text-gray-600">ID: ${student.id} | Room: ${getRoomNumber(student.roomId)}</p>
+                                <p class="text-sm text-gray-600">Monthly Fee: PKR ${student.monthlyFee.toLocaleString()}</p>
+                                <p class="text-sm text-gray-600">Mobile: ${student.mobile}</p>
+                                <p class="text-sm text-gray-600">Father: ${student.fatherName || '-'}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold ${statusColor}">${statusText}</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            ${showPayButton ? `<button onclick="openPaymentModal(${student.id})" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition"><i class="fas fa-money-bill-wave mr-1"></i> Pay Now</button>` : `<button disabled class="bg-gray-400 text-white px-4 py-2 rounded-lg text-sm cursor-not-allowed"><i class="fas fa-check-circle mr-1"></i> Already Paid</button>`}
+                            <button onclick="showStudentFullHistory(${student.id})" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm transition"><i class="fas fa-history mr-1"></i> More Details</button>
+                        </div>
+                    </div>
+                `;
                 div.classList.remove('hidden');
             } else {
-                div.innerHTML = `<div class="bg-red-50 p-3 rounded-lg text-red-600">Student ID ${id} not found!</div>`;
+                div.innerHTML = `<div class="bg-red-50 p-4 rounded-lg border border-red-200 text-red-600 text-center"><i class="fas fa-exclamation-circle mr-2"></i>Student ID ${id} not found!</div>`;
                 div.classList.remove('hidden');
             }
+        }
+
+        // Show Student Full History
+        function showStudentFullHistory(studentId) {
+            let s = currentHostel.students.find(s => s.id === studentId);
+            if (!s) return;
+            
+            let room = currentHostel.rooms.find(r => r.id === s.roomId);
+            let roomType = roomTypes.find(rt => rt.id === room?.roomTypeId);
+            let roomName = room ? `${room.roomNumber} (${roomType?.name || 'Custom'})` : 'Not Assigned';
+            
+            let paymentHistoryHtml = '';
+            if (s.paymentHistory && s.paymentHistory.length > 0) {
+                paymentHistoryHtml = `
+                    <div class="mt-4">
+                        <h4 class="font-bold text-gray-700 mb-2">📜 Payment History</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border-collapse">
+                                <thead class="bg-gray-100">
+                                    <tr><th class="p-2 text-left">Date</th><th class="p-2 text-left">Month</th><th class="p-2 text-left">Amount</th><th class="p-2 text-left">Method</th><th class="p-2 text-left">Transaction ID</th></tr></thead>
+                                <tbody>
+                                    ${s.paymentHistory.map(p => `<tr class="border-b"><td class="p-2">${p.date || '-'}<td class="p-2">${p.month || '-'}<td class="p-2 font-semibold text-green-600">PKR ${(p.amount || 0).toLocaleString()}<td class="p-2">${p.method || '-'}<td class="p-2 font-mono text-xs">${p.transId || '-'}</tr>`).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else {
+                paymentHistoryHtml = `<div class="mt-4 p-3 bg-gray-50 rounded-lg text-center text-gray-500">No payment history found.</div>`;
+            }
+            
+            let monthlyStatusHtml = `
+                <div class="mt-4">
+                    <h4 class="font-bold text-gray-700 mb-2">📅 Monthly Fee Status</h4>
+                    <div class="grid grid-cols-3 md:grid-cols-6 gap-2">
+                        ${allMonths.map(m => {
+                            let status = s.monthlyFeeStatus?.[m];
+                            let statusColor = status === 'paid' ? 'bg-green-100 text-green-600' : (status === 'unpaid' ? 'bg-red-100 text-red-600' : 'bg-yellow-100 text-yellow-600');
+                            let statusText = status === 'paid' ? 'Paid' : (status === 'unpaid' ? 'Unpaid' : 'Pending');
+                            return `<div class="p-2 rounded-lg text-center ${statusColor}"><span class="text-xs font-bold">${m.substring(0,3)}</span><br><span class="text-xs">${statusText}</span></div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            
+            let html = `
+                <div class="space-y-3">
+                    <div class="border-b pb-2"><p class="text-xl font-bold text-purple-600">#${s.id} - ${s.name}</p></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Father Name:</span><br><span class="font-semibold">${s.fatherName || '-'}</span></div>
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Mobile:</span><br><span class="font-semibold">${s.mobile}</span></div>
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Room:</span><br><span class="font-semibold">${roomName}</span></div>
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Monthly Fee:</span><br><span class="font-semibold text-blue-600">PKR ${s.monthlyFee.toLocaleString()}</span></div>
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Admission Fee:</span><br><span class="font-semibold">PKR ${(s.admissionFee || 0).toLocaleString()}</span></div>
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Security Fee:</span><br><span class="font-semibold">PKR ${(s.securityFee || 0).toLocaleString()}</span></div>
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Joining Date:</span><br><span class="font-semibold">${s.joiningDate || '-'}</span></div>
+                        <div class="bg-gray-50 p-2 rounded"><span class="text-gray-600">Total Paid:</span><br><span class="font-semibold text-green-600">PKR ${(s.paymentHistory || []).reduce((sum, p) => sum + (p.amount || 0), 0).toLocaleString()}</span></div>
+                    </div>
+                    ${monthlyStatusHtml}
+                    ${paymentHistoryHtml}
+                    <div class="flex gap-2 pt-3">
+                        <button onclick="closeStudentModal(); openPaymentModal(${s.id})" class="flex-1 bg-green-600 text-white py-2 rounded-lg text-sm"><i class="fas fa-money-bill"></i> Collect Fee</button>
+                        <button onclick="closeStudentModal()" class="flex-1 bg-gray-200 py-2 rounded-lg text-sm">Close</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('modalTitle').innerHTML = `📋 Student Full History: ${s.name}`;
+            document.getElementById('studentModal').classList.remove('hidden');
         }
 
         // Students Page
         function loadStudentsPage() {
             let cm = getCurrentMonth();
-            let html = `
-    <div class="bg-white rounded-xl shadow-md p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-4">Add New Student</h3>
-        <form id="addStudentForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <input type="text" id="studentName" placeholder="Full Name" class="px-3 py-2 border rounded-lg" required>
-            <input type="text" id="fatherName" placeholder="Father Name" class="px-3 py-2 border rounded-lg">
-            <input type="tel" id="studentMobile" placeholder="Mobile" class="px-3 py-2 border rounded-lg" required>
-            <select id="studentRoom" class="px-3 py-2 border rounded-lg" required>
-                <option value="">Select Room</option>
-                ${currentHostel.rooms.filter(r => getAvailableSeats(r.id) > 0).map(r => `<option value="${r.id}">Room ${r.roomNumber} - PKR ${getRoomFee(r)}/month (${getAvailableSeats(r.id)} seats)</option>`).join('')}
-            </select>
-            <input type="number" id="admissionFee" placeholder="Admission Fee" class="px-3 py-2 border rounded-lg" required>
-            <input type="number" id="securityFee" placeholder="Security Fee" class="px-3 py-2 border rounded-lg" required>
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Add Student</button>
-        </form>
-        <div class="mt-4 p-3 bg-blue-50 rounded-lg">
-            <p class="text-sm text-blue-600">New Student ID: <strong>${generateStudentId()}</strong></p>
-        </div>
-    </div>
-
-    <div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto">
-        <h3 class="text-lg font-semibold mb-4">All Students</h3>
-        <div class="table-container">
-            <table class="w-full border-collapse">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="p-2">ID</th>
-                        <th class="p-2">Name</th>
-                        <th class="p-2 hide-mobile">Father</th>
-                        <th class="p-2">Room</th>
-                        <th class="p-2 hide-mobile">Mobile</th>
-                        <th class="p-2">${cm}</th>
-                        <th class="p-2">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${(currentHostel.students || []).map(s => `
-                        <tr class="border-b">
-                            <td class="p-2 font-bold text-blue-600">${s.id}</td>
-                            <td class="p-2">${s.name}</td>
-                            <td class="p-2 hide-mobile">${s.fatherName || '-'}</td>
-                            <td class="p-2">${getRoomNumber(s.roomId)}</td>
-                            <td class="p-2 hide-mobile">${s.mobile}</td>
-                            <td class="p-2">
-                                <span class="px-2 py-0.5 rounded-full text-xs ${s.monthlyFeeStatus?.[cm] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">
-                                    ${s.monthlyFeeStatus?.[cm] === 'paid' ? 'PAID' : 'UNPAID'}
-                                </span>
-                            </td>
-                            <td class="p-2">
-                                <button onclick="viewStudent(${s.id})" class="text-blue-600 mr-1"><i class="fas fa-eye"></i></button>
-                                <button onclick="openPaymentModal(${s.id})" class="text-green-600 mr-1"><i class="fas fa-money-bill"></i></button>
-                                <button onclick="deleteStudent(${s.id})" class="text-red-600"><i class="fas fa-trash"></i></button>
-                            </td>
-                        </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        </div>
-    </div>
-`;
+            let html = `<div class="bg-white rounded-xl shadow-md p-6 mb-6"><h3 class="text-lg font-semibold mb-4">Add New Student</h3><form id="addStudentForm" class="grid grid-cols-1 md:grid-cols-3 gap-4"><input type="text" id="studentName" placeholder="Full Name" class="px-3 py-2 border rounded-lg" required><input type="text" id="fatherName" placeholder="Father Name" class="px-3 py-2 border rounded-lg"><input type="tel" id="studentMobile" placeholder="Mobile" class="px-3 py-2 border rounded-lg" required><select id="studentRoom" class="px-3 py-2 border rounded-lg" required><option value="">Select Room</option>${currentHostel.rooms.filter(r => getAvailableSeats(r.id) > 0).map(r => `<option value="${r.id}">Room ${r.roomNumber} - PKR ${getRoomFee(r)}/month (${getAvailableSeats(r.id)} seats)</option>`).join('')}</select><input type="number" id="admissionFee" placeholder="Admission Fee" class="px-3 py-2 border rounded-lg" required><input type="number" id="securityFee" placeholder="Security Fee" class="px-3 py-2 border rounded-lg" required><button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Add Student</button></form><div class="mt-4 p-3 bg-blue-50 rounded-lg"><p class="text-sm text-blue-600">New Student ID: <strong>${generateStudentId()}</strong></p></div></div><div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">All Students</h3><div class="table-container"><table class="w-full border-collapse"><thead class="bg-gray-50"><tr><th class="p-2">ID</th><th class="p-2">Name</th><th class="p-2 hide-mobile">Father</th><th class="p-2">Room</th><th class="p-2 hide-mobile">Mobile</th><th class="p-2">${cm}</th><th class="p-2">Actions</th></tr></thead><tbody>${(currentHostel.students || []).map(s => `<tr class="border-b"><td class="p-2 font-bold text-blue-600">${s.id}<td class="p-2">${s.name}<td class="p-2 hide-mobile">${s.fatherName || '-'}<td class="p-2">${getRoomNumber(s.roomId)}<td class="p-2 hide-mobile">${s.mobile}<td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs ${s.monthlyFeeStatus?.[cm] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[cm] === 'paid' ? 'PAID' : 'UNPAID'}</span><td class="p-2"><button onclick="viewStudent(${s.id})" class="text-blue-600 mr-1"><i class="fas fa-eye"></i></button><button onclick="openPaymentModal(${s.id})" class="text-green-600 mr-1"><i class="fas fa-money-bill"></i></button><button onclick="deleteStudent(${s.id})" class="text-red-600"><i class="fas fa-trash"></i></button>`).join('')}</tbody>}</div></div>`;
             document.getElementById('pageContent').innerHTML = html;
             document.getElementById('addStudentForm')?.addEventListener('submit', function (e) {
                 e.preventDefault();
@@ -801,108 +542,131 @@
         function openPaymentModal(studentId, presetMonth = null) {
             let s = currentHostel.students.find(s => s.id === studentId);
             let targetMonth = presetMonth || getCurrentMonth();
-            let html = `<div class="space-y-4"><div class="bg-gray-50 p-3 rounded-lg"><p class="font-semibold">${s.name}</p><p class="text-sm">ID: ${s.id} | Room: ${getRoomNumber(s.roomId)}</p><p class="text-sm">Month: ${targetMonth} | Amount: PKR ${s.monthlyFee}</p></div>
-        <div class="border-t pt-4"><label class="block font-semibold mb-2">Payment Method:</label><div class="grid grid-cols-3 gap-2 mb-4"><label class="flex items-center justify-center p-2 border rounded-lg text-sm"><input type="radio" name="payMethod" value="Cash" checked> Cash</label><label class="flex items-center justify-center p-2 border rounded-lg text-sm"><input type="radio" name="payMethod" value="Easypaisa"> Easypaisa</label><label class="flex items-center justify-center p-2 border rounded-lg text-sm"><input type="radio" name="payMethod" value="Bank Transfer"> Bank</label></div>
-        <label class="block font-semibold mb-2">Transaction ID:</label><input type="text" id="transId" class="w-full px-3 py-2 border rounded-lg mb-4"><button onclick="processPayment(${s.id}, '${targetMonth}')" class="w-full bg-green-600 text-white py-2 rounded-lg">Confirm Payment</button></div></div>`;
+            let html = `<div class="space-y-4"><div class="bg-gray-50 p-3 rounded-lg"><p class="font-semibold">${s.name}</p><p class="text-sm">ID: ${s.id} | Room: ${getRoomNumber(s.roomId)}</p><p class="text-sm">Month: ${targetMonth} | Amount: PKR ${s.monthlyFee}</p></div><div class="border-t pt-4"><label class="block font-semibold mb-2">Payment Method:</label><div class="grid grid-cols-3 gap-2 mb-4"><label class="flex items-center justify-center p-2 border rounded-lg text-sm"><input type="radio" name="payMethod" value="Cash" checked> Cash</label><label class="flex items-center justify-center p-2 border rounded-lg text-sm"><input type="radio" name="payMethod" value="Easypaisa"> Easypaisa</label><label class="flex items-center justify-center p-2 border rounded-lg text-sm"><input type="radio" name="payMethod" value="Bank Transfer"> Bank</label></div><label class="block font-semibold mb-2">Transaction ID:</label><input type="text" id="transId" class="w-full px-3 py-2 border rounded-lg mb-4"><button onclick="processPaymentWithSlip(${s.id}, '${targetMonth}')" class="w-full bg-green-600 text-white py-2 rounded-lg">Confirm Payment & Send Receipt</button></div></div>`;
             document.getElementById('paymentModalContent').innerHTML = html;
             document.getElementById('paymentModal').classList.remove('hidden');
         }
 
-        function processPayment(studentId, month) {
+        function processPaymentWithSlip(studentId, month) {
             let s = currentHostel.students.find(s => s.id === studentId);
             let method = document.querySelector('input[name="payMethod"]:checked')?.value || 'Cash';
+            let transId = document.getElementById('transId')?.value || '';
+            
             if (s.monthlyFeeStatus[month] === 'paid') { showToast('Already paid!', 'error'); closePaymentModal(); return; }
+            
             s.monthlyFeeStatus[month] = 'paid';
             if (!s.paymentHistory) s.paymentHistory = [];
-            s.paymentHistory.push({ date: new Date().toLocaleString(), month: month, amount: s.monthlyFee, method: method });
+            s.paymentHistory.push({ date: new Date().toLocaleString(), month: month, amount: s.monthlyFee, method: method, transId: transId });
             saveHostelData();
-            showToast(`Payment received!`, 'success');
+            showToast(`✅ Payment received for ${s.name}!`, 'success');
             closePaymentModal();
+            
+            const paymentDetails = { month: month, amount: s.monthlyFee, method: method, transId: transId };
+            showESlip(s, paymentDetails);
+            setTimeout(() => { shareESlipOnWhatsApp(); }, 1000);
+            
             if (document.getElementById('monthlyModal').classList.contains('hidden') === false) loadMonthlyData();
             loadDashboard();
         }
 
         // Rooms Page
         function loadRoomsPage() {
-            let html = `<div class="bg-white rounded-xl shadow-md p-6 mb-6"><div class="flex justify-between items-center mb-4"><h3 class="text-lg font-semibold">Room Types</h3><button onclick="openAddRoomModal()" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-sm"><i class="fas fa-plus"></i> Add Room</button></div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">${roomTypes.map(rt => `<div class="bg-blue-50 p-2 rounded-lg text-center"><i class="fas fa-bed text-blue-600"></i><p class="font-bold text-sm">${rt.name}</p><p class="text-xs">PKR ${rt.monthlyFee}</p></div>`).join('')}</div></div>
-        <div class="bg-white rounded-xl shadow-md p-4"><h3 class="text-lg font-semibold mb-4">All Rooms</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${currentHostel.rooms.map(r => { let sin = getStudentsInRoom(r.id); let fee = getRoomFee(r); return `<div class="border rounded-lg p-3 ${sin.length > 0 ? 'bg-gray-50' : 'bg-green-50'}"><div class="flex justify-between"><div><h4 class="text-lg font-bold">Room ${r.roomNumber}</h4><p class="text-xs">${getRoomTypeName(r.roomTypeId)}</p><p class="text-sm font-semibold text-blue-600">PKR ${fee}/month</p></div><div><button onclick="editRoom(${r.id})" class="text-blue-600 mr-1"><i class="fas fa-edit"></i></button><button onclick="deleteRoom(${r.id})" class="text-red-600"><i class="fas fa-trash"></i></button></div></div><div class="mt-2 pt-2 border-t"><p class="text-xs font-semibold">Students (${sin.length}/${r.capacity}):</p>${sin.map(s => `<p class="text-xs ml-2">• ${s.name}</p>`).join('') || '<p class="text-xs text-gray-500 ml-2">No students</p>'}</div></div>` }).join('')}</div></div>`;
+            let html = `<div class="bg-white rounded-xl shadow-md p-6 mb-6"><div class="flex justify-between items-center mb-4"><h3 class="text-lg font-semibold">Room Types</h3><button onclick="openAddRoomModal()" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-sm"><i class="fas fa-plus"></i> Add Room</button></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">${roomTypes.map(rt => `<div class="bg-blue-50 p-2 rounded-lg text-center"><i class="fas fa-bed text-blue-600"></i><p class="font-bold text-sm">${rt.name}</p><p class="text-xs">PKR ${rt.monthlyFee}</p></div>`).join('')}</div></div><div class="bg-white rounded-xl shadow-md p-4"><h3 class="text-lg font-semibold mb-4">All Rooms</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${currentHostel.rooms.map(r => { let sin = getStudentsInRoom(r.id); let fee = getRoomFee(r); return `<div class="border rounded-lg p-3 ${sin.length > 0 ? 'bg-gray-50' : 'bg-green-50'}"><div class="flex justify-between"><div><h4 class="text-lg font-bold">Room ${r.roomNumber}</h4><p class="text-xs">${getRoomTypeName(r.roomTypeId)}</p><p class="text-sm font-semibold text-blue-600">PKR ${fee}/month</p></div><div><button onclick="editRoom(${r.id})" class="text-blue-600 mr-1"><i class="fas fa-edit"></i></button><button onclick="deleteRoom(${r.id})" class="text-red-600"><i class="fas fa-trash"></i></button></div></div><div class="mt-2 pt-2 border-t"><p class="text-xs font-semibold">Students (${sin.length}/${r.capacity}):</p>${sin.map(s => `<p class="text-xs ml-2">• ${s.name}</p>`).join('') || '<p class="text-xs text-gray-500 ml-2">No students</p>'}</div></div>` }).join('')}</div></div>`;
             document.getElementById('pageContent').innerHTML = html;
         }
 
         function openAddRoomModal() {
             editingRoomId = null;
             document.getElementById('roomModalTitle').innerHTML = 'Add New Room';
-            document.getElementById('roomModalContent').innerHTML = `<form id="roomForm" class="space-y-3"><div><label class="block font-semibold text-sm">Room Number *</label><input type="text" id="roomNumber" class="w-full px-3 py-2 border rounded-lg" required></div>
-        <div><label class="block font-semibold text-sm">Room Type</label><select id="roomTypeSelect" class="w-full px-3 py-2 border rounded-lg" onchange="toggleCustomFee()"><option value="">Select</option>${roomTypes.map(rt => `<option value="${rt.id}" data-fee="${rt.monthlyFee}" data-capacity="${rt.capacity}">${rt.name} - PKR ${rt.monthlyFee}/month</option>`).join('')}<option value="custom">Custom</option></select></div>
-        <div id="customFields" class="hidden space-y-3"><div><label class="block text-sm">Capacity *</label><input type="number" id="customCapacity" class="w-full px-3 py-2 border rounded-lg" min="1"></div><div><label class="block text-sm">Fee per Seat *</label><input type="number" id="customFee" class="w-full px-3 py-2 border rounded-lg" min="0"></div></div>
-        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm">Add Room</button></form>`;
+            document.getElementById('roomModalContent').innerHTML = `<form id="roomForm" class="space-y-3"><div><label class="block font-semibold text-sm">Room Number *</label><input type="text" id="roomNumber" class="w-full px-3 py-2 border rounded-lg" required></div><div><label class="block font-semibold text-sm">Room Type</label><select id="roomTypeSelect" class="w-full px-3 py-2 border rounded-lg" onchange="toggleCustomFee()"><option value="">Select</option>${roomTypes.map(rt => `<option value="${rt.id}" data-fee="${rt.monthlyFee}" data-capacity="${rt.capacity}">${rt.name} - PKR ${rt.monthlyFee}/month</option>`).join('')}<option value="custom">Custom</option></select></div><div id="customFields" class="hidden space-y-3"><div><label class="block text-sm">Capacity *</label><input type="number" id="customCapacity" class="w-full px-3 py-2 border rounded-lg" min="1"></div><div><label class="block text-sm">Fee per Seat *</label><input type="number" id="customFee" class="w-full px-3 py-2 border rounded-lg" min="0"></div></div><button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm">Add Room</button></form>`;
             document.getElementById('roomModal').classList.remove('hidden');
         }
 
-        window.toggleCustomFee = function () {
-            let select = document.getElementById('roomTypeSelect');
-            let custom = document.getElementById('customFields');
-            if (select.value === 'custom') custom.classList.remove('hidden');
-            else custom.classList.add('hidden');
-        };
+        window.toggleCustomFee = function () { let select = document.getElementById('roomTypeSelect'); let custom = document.getElementById('customFields'); if (select.value === 'custom') custom.classList.remove('hidden'); else custom.classList.add('hidden'); };
 
         function editRoom(roomId) {
             let r = currentHostel.rooms.find(r => r.id === roomId);
             if (!r) return;
             editingRoomId = roomId;
             document.getElementById('roomModalTitle').innerHTML = 'Edit Room';
-            document.getElementById('roomModalContent').innerHTML = `<form id="roomForm" class="space-y-3"><div><label class="block font-semibold text-sm">Room Number *</label><input type="text" id="roomNumber" class="w-full px-3 py-2 border rounded-lg" value="${r.roomNumber}" required></div>
-        <div><label class="block font-semibold text-sm">Room Type</label><select id="roomTypeSelect" class="w-full px-3 py-2 border rounded-lg" onchange="toggleCustomFee()">${roomTypes.map(rt => `<option value="${rt.id}" data-fee="${rt.monthlyFee}" data-capacity="${rt.capacity}" ${r.roomTypeId === rt.id ? 'selected' : ''}>${rt.name} - PKR ${rt.monthlyFee}/month</option>`).join('')}<option value="custom" ${!r.roomTypeId ? 'selected' : ''}>Custom</option></select></div>
-        <div id="customFields" class="${!r.roomTypeId ? 'space-y-3' : 'hidden'}"><div><label class="block text-sm">Capacity *</label><input type="number" id="customCapacity" class="w-full px-3 py-2 border rounded-lg" value="${r.capacity}" min="1"></div><div><label class="block text-sm">Fee per Seat *</label><input type="number" id="customFee" class="w-full px-3 py-2 border rounded-lg" value="${r.customFee || ''}" min="0"></div></div>
-        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm">Update Room</button></form>`;
+            document.getElementById('roomModalContent').innerHTML = `<form id="roomForm" class="space-y-3"><div><label class="block font-semibold text-sm">Room Number *</label><input type="text" id="roomNumber" class="w-full px-3 py-2 border rounded-lg" value="${r.roomNumber}" required></div><div><label class="block font-semibold text-sm">Room Type</label><select id="roomTypeSelect" class="w-full px-3 py-2 border rounded-lg" onchange="toggleCustomFee()">${roomTypes.map(rt => `<option value="${rt.id}" data-fee="${rt.monthlyFee}" data-capacity="${rt.capacity}" ${r.roomTypeId === rt.id ? 'selected' : ''}>${rt.name} - PKR ${rt.monthlyFee}/month</option>`).join('')}<option value="custom" ${!r.roomTypeId ? 'selected' : ''}>Custom</option></select></div><div id="customFields" class="${!r.roomTypeId ? 'space-y-3' : 'hidden'}"><div><label class="block text-sm">Capacity *</label><input type="number" id="customCapacity" class="w-full px-3 py-2 border rounded-lg" value="${r.capacity}" min="1"></div><div><label class="block text-sm">Fee per Seat *</label><input type="number" id="customFee" class="w-full px-3 py-2 border rounded-lg" value="${r.customFee || ''}" min="0"></div></div><button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm">Update Room</button></form>`;
             document.getElementById('roomModal').classList.remove('hidden');
         }
 
         function deleteRoom(roomId) {
             if (getStudentsInRoom(roomId).length > 0) { showToast('Cannot delete: students in room!', 'error'); return; }
-            if (confirm('Delete this room?')) {
-                currentHostel.rooms = currentHostel.rooms.filter(r => r.id !== roomId);
-                saveHostelData();
-                showToast('Room deleted', 'success');
-                loadRoomsPage();
-            }
+            if (confirm('Delete this room?')) { currentHostel.rooms = currentHostel.rooms.filter(r => r.id !== roomId); saveHostelData(); showToast('Room deleted', 'success'); loadRoomsPage(); }
         }
 
-        function loadRoomStudentsPage() {
+        // function loadRoomStudentsPage() {
+        //     let cm = getCurrentMonth();
+        //     let html = `<div class="bg-white rounded-xl shadow-md p-4"><h3 class="text-lg font-semibold mb-4">Room-wise Students (${cm})</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${currentHostel.rooms.map(r => { let sin = getStudentsInRoom(r.id); let fee = getRoomFee(r); return `<div class="border rounded-xl overflow-hidden"><div class="bg-blue-600 text-white p-3"><div class="flex justify-between"><h4 class="text-lg font-bold">Room ${r.roomNumber}</h4><span class="px-2 py-0.5 rounded-full text-xs ${sin.length === r.capacity ? 'bg-red-400' : 'bg-green-400'}">${sin.length}/${r.capacity}</span></div><p class="text-xs">PKR ${fee}/month per seat</p></div><div class="p-3">${sin.map(s => `<div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg mb-2 cursor-pointer" onclick="viewStudent(${s.id})"><div><p class="font-medium text-sm">${s.name}</p><p class="text-xs text-gray-500">ID: ${s.id}</p></div><span class="text-xs ${s.monthlyFeeStatus?.[cm] === 'paid' ? 'text-green-600' : 'text-red-600'}">${s.monthlyFeeStatus?.[cm] === 'paid' ? '✓ Paid' : '✗ Unpaid'}</span></div>`).join('') || '<p class="text-gray-500 text-center py-4 text-sm">No students</p>'}</div></div>` }).join('')}</div></div>`;
+        //     document.getElementById('pageContent').innerHTML = html;
+        // }
+
+
+        //         function loadRoomStudentsPage() {
+        //     let cm = getCurrentMonth();
+        //     let html = `<div class="bg-white rounded-xl shadow-md p-4"><h3 class="text-lg font-semibold mb-4">Room-wise Students (${cm})</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${currentHostel.rooms.map(r => { let sin = getStudentsInRoom(r.id); let fee = getRoomFee(r); return `<div class="border rounded-xl overflow-hidden"><div class="bg-blue-600 text-white p-3"><div class="flex justify-between"><h4 class="text-lg font-bold">Room ${r.roomNumber}</h4><span class="px-2 py-0.5 rounded-full text-xs ${sin.length === r.capacity ? 'bg-red-400' : 'bg-green-400'}">${sin.length}/${r.capacity}</span></div><p class="text-xs">PKR ${fee}/month per seat</p></div><div class="p-3">${sin.map(s => {
+        //         let isPaid = s.monthlyFeeStatus?.[cm] === 'paid';
+        //         return `<div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg mb-2">
+        //                     <div class="cursor-pointer" onclick="viewStudent(${s.id})">
+        //                         <p class="font-medium text-sm">${s.name}</p>
+        //                         <p class="text-xs text-gray-500">ID: ${s.id}</p>
+        //                     </div>
+        //                     <div class="text-right">
+        //                         <span class="text-xs ${isPaid ? 'text-green-600' : 'text-red-600'} font-semibold">${isPaid ? '✓ Paid' : '✗ Unpaid'}</span>
+        //                         ${!isPaid ? `<button onclick="openPaymentModal(${s.id})" class="mt-1 bg-green-600 text-white px-2 py-1 rounded text-xs w-full"><i class="fas fa-money-bill"></i> Collect Fee</button>` : ''}
+        //                     </div>
+        //                 </div>`;
+        //     }).join('') || '<p class="text-gray-500 text-center py-4 text-sm">No students</p>'}</div></div>` }).join('')}</div></div>`;
+        //     document.getElementById('pageContent').innerHTML = html;
+        // }
+
+
+                      function loadRoomStudentsPage() {
             let cm = getCurrentMonth();
-            let html = `<div class="bg-white rounded-xl shadow-md p-4"><h3 class="text-lg font-semibold mb-4">Room-wise Students (${cm})</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${currentHostel.rooms.map(r => { let sin = getStudentsInRoom(r.id); let fee = getRoomFee(r); return `<div class="border rounded-xl overflow-hidden"><div class="bg-blue-600 text-white p-3"><div class="flex justify-between"><h4 class="text-lg font-bold">Room ${r.roomNumber}</h4><span class="px-2 py-0.5 rounded-full text-xs ${sin.length === r.capacity ? 'bg-red-400' : 'bg-green-400'}">${sin.length}/${r.capacity}</span></div><p class="text-xs">PKR ${fee}/month per seat</p></div><div class="p-3">${sin.map(s => `<div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg mb-2 cursor-pointer" onclick="viewStudent(${s.id})"><div><p class="font-medium text-sm">${s.name}</p><p class="text-xs text-gray-500">ID: ${s.id}</p></div><span class="text-xs ${s.monthlyFeeStatus?.[cm] === 'paid' ? 'text-green-600' : 'text-red-600'}">${s.monthlyFeeStatus?.[cm] === 'paid' ? '✓ Paid' : '✗ Unpaid'}</span></div>`).join('') || '<p class="text-gray-500 text-center py-4 text-sm">No students</p>'}</div></div>` }).join('')}</div></div>`;
+            let html = `<div class="bg-white rounded-xl shadow-md p-4"><h3 class="text-lg font-semibold mb-4">🏠 Room-wise Students (${cm})</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${currentHostel.rooms.map(r => { let sin = getStudentsInRoom(r.id); let fee = getRoomFee(r); return `<div class="border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200"><div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-3"><div class="flex justify-between items-center"><h4 class="text-lg font-bold"><i class="fas fa-door-open mr-2"></i>Room ${r.roomNumber}</h4><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${sin.length === r.capacity ? 'bg-red-500' : 'bg-green-500'}">${sin.length}/${r.capacity}</span></div><p class="text-xs opacity-90 mt-1"><i class="fas fa-rupee-sign mr-1"></i>${fee}/month per seat</p></div><div class="p-3 bg-gray-50 space-y-2">${sin.map(s => {
+                let isPaid = s.monthlyFeeStatus?.[cm] === 'paid';
+                return `<div class="bg-white rounded-lg p-3 shadow-sm border border-gray-100 hover:border-blue-200 transition-all duration-200">
+                            <div class="flex justify-between items-start">
+                                <div class="cursor-pointer flex-1" onclick="viewStudent(${s.id})">
+                                    <p class="font-semibold text-gray-800">${s.name}</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">ID: ${s.id}</p>
+                                </div>
+                                <div class="text-right">
+                                    ${isPaid ? 
+                                        `<span class="inline-flex items-center gap-1 bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold"><i class="fas fa-check-circle text-xs"></i> Paid</span>` : 
+                                        `<span class="inline-flex items-center gap-1 bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs font-semibold"><i class="fas fa-exclamation-circle text-xs"></i> Unpaid</span>`
+                                    }
+                                </div>
+                            </div>
+                            ${!isPaid ? `<div class="mt-3"><button onclick="openPaymentModal(${s.id})" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-2 rounded-lg text-sm font-medium transition-all duration-200 shadow-sm flex items-center justify-center gap-2"><i class="fas fa-money-bill-wave"></i> Collect Fee</button></div>` : ''}
+                        </div>`;
+            }).join('') || '<div class="text-center py-8 text-gray-400"><i class="fas fa-bed text-3xl mb-2 block"></i><p class="text-sm">No students in this room</p></div>'}</div></div>` }).join('')}</div></div>`;
             document.getElementById('pageContent').innerHTML = html;
         }
 
-        function loadFeePage() {
+        // function loadFeePage() {
+        //     let cm = getCurrentMonth();
+        //     let html = `<div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">Monthly Fee Management (${cm} highlighted)</h3><div class="table-container"><table class="w-full border-collapse min-w-[800px]"><thead class="bg-gray-50"><tr><th class="p-2">ID</th><th class="p-2">Student</th><th class="p-2">Room</th><th class="p-2">Fee</th>${allMonths.map(m => `<th class="p-2 ${m === cm ? 'bg-yellow-100' : ''} text-xs">${m.substring(0, 3)}</th>`).join('')} </thead><tbody>${currentHostel.students.map(s => `<tr class="border-b"><td class="p-2 font-bold text-blue-600">${s.id}<td class="p-2">${s.name}<td class="p-2">${getRoomNumber(s.roomId)}<td class="p-2">PKR ${s.monthlyFee}${allMonths.map(m => `<td class="p-2 ${m === cm ? 'bg-yellow-50' : ''}"><button onclick="toggleFeeStatus(${s.id}, '${m}')" class="px-2 py-1 rounded-full text-xs ${s.monthlyFeeStatus?.[m] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[m] === 'paid' ? 'Paid' : 'Unpaid'}</button>`).join('')}`).join('')}</tbody>}</div></div>`;
+        //     document.getElementById('pageContent').innerHTML = html;
+        // }
+                function loadFeePage() {
             let cm = getCurrentMonth();
-            let html = `<div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">Monthly Fee Management (${cm} highlighted)</h3><div class="table-container"><table class="w-full border-collapse min-w-[800px]"><thead class="bg-gray-50"><tr><th class="p-2">ID</th><th class="p-2">Student</th><th class="p-2">Room</th><th class="p-2">Fee</th>${allMonths.map(m => `<th class="p-2 ${m === cm ? 'bg-yellow-100' : ''} text-xs">${m.substring(0, 3)}</th>`).join('')}</td></thead><tbody>${currentHostel.students.map(s => `<tr class="border-b"><td class="p-2 font-bold text-blue-600">${s.id}<td class="p-2">${s.name}<td class="p-2">${getRoomNumber(s.roomId)}<td class="p-2">PKR ${s.monthlyFee}${allMonths.map(m => `<td class="p-2 ${m === cm ? 'bg-yellow-50' : ''}"><button onclick="toggleFeeStatus(${s.id}, '${m}')" class="px-2 py-1 rounded-full text-xs ${s.monthlyFeeStatus?.[m] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[m] === 'paid' ? 'Paid' : 'Unpaid'}</button></td>`).join('')}</td>`).join('')}</tbody>}</div></div>`;
+            let html = `<div class="bg-white rounded-xl shadow-md p-4 overflow-x-auto"><h3 class="text-lg font-semibold mb-4">Monthly Fee Management (${cm} highlighted)</h3><div class="table-container"><table class="w-full border-collapse min-w-[800px]"><thead class="bg-gray-50"><tr><th class="p-2">ID</th><th class="p-2">Student</th><th class="p-2">Room</th><th class="p-2">Fee</th>${allMonths.map(m => `<th class="p-2 ${m === cm ? 'bg-yellow-100' : ''} text-xs">${m.substring(0, 3)}</th>`).join('')} </thead><tbody>${currentHostel.students.map(s => `<tr class="border-b"><td class="p-2 font-bold text-blue-600">${s.id}<td class="p-2">${s.name}<td class="p-2">${getRoomNumber(s.roomId)}<td class="p-2">PKR ${s.monthlyFee}${allMonths.map(m => `<td class="p-2 ${m === cm ? 'bg-yellow-50' : ''}"><span class="px-2 py-1 rounded-full text-xs ${s.monthlyFeeStatus?.[m] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[m] === 'paid' ? 'Paid' : 'Unpaid'}</span>`).join('')}</td></tr>`).join('')}</tbody>}</div></div>`;
             document.getElementById('pageContent').innerHTML = html;
         }
 
         function toggleFeeStatus(studentId, month) {
             let s = currentHostel.students.find(s => s.id === studentId);
-            if (s.monthlyFeeStatus[month] === 'paid') {
-                s.monthlyFeeStatus[month] = 'unpaid';
-                showToast(`${s.name} - ${month} marked UNPAID`, 'error');
-            } else {
-                s.monthlyFeeStatus[month] = 'paid';
-                showToast(`${s.name} - ${month} marked PAID`, 'success');
-            }
-            saveHostelData();
-            loadFeePage();
+            if (s.monthlyFeeStatus[month] === 'paid') { s.monthlyFeeStatus[month] = 'unpaid'; showToast(`${s.name} - ${month} marked UNPAID`, 'error'); } 
+            else { s.monthlyFeeStatus[month] = 'paid'; showToast(`${s.name} - ${month} marked PAID`, 'success'); }
+            saveHostelData(); loadFeePage();
         }
 
-        function openMonthlyHistory() {
-            currentFilter = 'all';
-            let selectedMonth = getCurrentMonth();
-            let html = `<div class="mb-4"><label class="block font-semibold mb-2">Select Month:</label><select id="historyMonth" class="w-full px-3 py-2 border rounded-lg" onchange="loadMonthlyData()">${allMonths.map(m => `<option value="${m}" ${m === selectedMonth ? 'selected' : ''}>${m}</option>`).join('')}</select></div><div id="historyData"></div>`;
-            document.getElementById('monthlyModalContent').innerHTML = html;
-            document.getElementById('monthlyModal').classList.remove('hidden');
-            loadMonthlyData();
-        }
-
+        function openMonthlyHistory() { currentFilter = 'all'; let selectedMonth = getCurrentMonth(); let html = `<div class="mb-4"><label class="block font-semibold mb-2">Select Month:</label><select id="historyMonth" class="w-full px-3 py-2 border rounded-lg" onchange="loadMonthlyData()">${allMonths.map(m => `<option value="${m}" ${m === selectedMonth ? 'selected' : ''}>${m}</option>`).join('')}</select></div><div id="historyData"></div>`; document.getElementById('monthlyModalContent').innerHTML = html; document.getElementById('monthlyModal').classList.remove('hidden'); loadMonthlyData(); }
+        
         function loadMonthlyData() {
             let month = document.getElementById('historyMonth').value;
             let students = currentHostel.students;
@@ -911,97 +675,41 @@
             let pending = students.filter(s => s.monthlyFeeStatus?.[month] === 'pending');
             let total = paid.reduce((sum, s) => sum + s.monthlyFee, 0);
             let filtered = currentFilter === 'paid' ? paid : currentFilter === 'unpaid' ? unpaid : currentFilter === 'pending' ? pending : students;
-            let html = `<div class="grid grid-cols-4 gap-3 mb-4"><div class="filter-card ${currentFilter === 'paid' ? 'filter-active' : ''} bg-green-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('paid')"><p class="text-xl font-bold text-green-600">${paid.length}</p><p class="text-xs">Paid</p></div>
-        <div class="filter-card ${currentFilter === 'unpaid' ? 'filter-active' : ''} bg-red-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('unpaid')"><p class="text-xl font-bold text-red-600">${unpaid.length}</p><p class="text-xs">Unpaid</p></div>
-        <div class="filter-card ${currentFilter === 'pending' ? 'filter-active' : ''} bg-yellow-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('pending')"><p class="text-xl font-bold text-yellow-600">${pending.length}</p><p class="text-xs">Pending</p></div>
-        <div class="filter-card ${currentFilter === 'all' ? 'filter-active' : ''} bg-blue-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('all')"><p class="text-xl font-bold text-blue-600">PKR ${total}</p><p class="text-xs">Total</p></div></div>
-        <div class="overflow-x-auto"><table class="w-full border-collapse"><thead class="bg-gray-50"><tr><th class="p-2">ID</th><th class="p-2">Name</th><th class="p-2">Room</th><th class="p-2">Status</th><th class="p-2">Action</th></tr></thead><tbody>${filtered.map(s => `<tr class="border-b"><td class="p-2 font-bold">${s.id}<td class="p-2">${s.name}<td class="p-2">${getRoomNumber(s.roomId)}<td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs ${s.monthlyFeeStatus?.[month] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[month] || 'pending'}</span><td class="p-2">${s.monthlyFeeStatus?.[month] !== 'paid' ? `<button onclick="closeMonthlyModal(); openPaymentModal(${s.id}, '${month}')" class="bg-green-600 text-white px-2 py-1 rounded text-xs">Pay</button>` : '✓'}</td>`).join('')}</tbody>}</div>`;
+            let html = `<div class="grid grid-cols-4 gap-3 mb-4"><div class="filter-card ${currentFilter === 'paid' ? 'filter-active' : ''} bg-green-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('paid')"><p class="text-xl font-bold text-green-600">${paid.length}</p><p class="text-xs">Paid</p></div><div class="filter-card ${currentFilter === 'unpaid' ? 'filter-active' : ''} bg-red-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('unpaid')"><p class="text-xl font-bold text-red-600">${unpaid.length}</p><p class="text-xs">Unpaid</p></div><div class="filter-card ${currentFilter === 'pending' ? 'filter-active' : ''} bg-yellow-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('pending')"><p class="text-xl font-bold text-yellow-600">${pending.length}</p><p class="text-xs">Pending</p></div><div class="filter-card ${currentFilter === 'all' ? 'filter-active' : ''} bg-blue-50 p-3 rounded-lg text-center cursor-pointer" onclick="setHistoryFilter('all')"><p class="text-xl font-bold text-blue-600">PKR ${total}</p><p class="text-xs">Total</p></div></div><div class="overflow-x-auto"><table class="w-full border-collapse"><thead class="bg-gray-50"><tr><th class="p-2">ID</th><th class="p-2">Name</th><th class="p-2">Room</th><th class="p-2">Status</th><th class="p-2">Action</th></tr></thead><tbody>${filtered.map(s => `<tr class="border-b"><td class="p-2 font-bold">${s.id}<td class="p-2">${s.name}<td class="p-2">${getRoomNumber(s.roomId)}<td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs ${s.monthlyFeeStatus?.[month] === 'paid' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${s.monthlyFeeStatus?.[month] || 'pending'}</span><td class="p-2">${s.monthlyFeeStatus?.[month] !== 'paid' ? `<button onclick="closeMonthlyModal(); openPaymentModal(${s.id}, '${month}')" class="bg-green-600 text-white px-2 py-1 rounded text-xs">Pay</button>` : '✓'}`).join('')}</tbody>}</div>`;
             document.getElementById('historyData').innerHTML = html;
         }
-
         function setHistoryFilter(filter) { currentFilter = filter; loadMonthlyData(); }
 
         function loadWhatsAppPage() {
             let cm = getCurrentMonth();
             let unpaid = currentHostel.students.filter(s => s.monthlyFeeStatus?.[cm] === 'unpaid').length;
-            let html = `<div class="bg-white rounded-xl shadow-md p-6"><h3 class="text-lg font-semibold mb-4">WhatsApp Automation</h3><div class="bg-green-50 p-3 rounded-lg mb-4"><p class="text-green-700 text-sm"><i class="fab fa-whatsapp"></i> ${unpaid} students have pending fee for ${cm}</p></div>
-        <textarea id="whatsappMsg" rows="3" class="w-full p-3 border rounded-lg text-sm mb-4" placeholder="Type your message...">Salam, ${cm} ki fee pending hai. Please pay ASAP.</textarea>
-        <button onclick="sendWhatsApp()" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm w-full sm:w-auto"><i class="fab fa-whatsapp"></i> Send Reminder (Demo)</button>
-        <p class="text-xs text-gray-500 mt-4"><i class="fas fa-info-circle"></i> Real WhatsApp API will be integrated in production.</p></div>`;
+            let html = `<div class="bg-white rounded-xl shadow-md p-6"><h3 class="text-lg font-semibold mb-4">WhatsApp Automation</h3><div class="bg-green-50 p-3 rounded-lg mb-4"><p class="text-green-700 text-sm"><i class="fab fa-whatsapp"></i> ${unpaid} students have pending fee for ${cm}</p></div><textarea id="whatsappMsg" rows="3" class="w-full p-3 border rounded-lg text-sm mb-4" placeholder="Type your message...">Salam, ${cm} ki fee pending hai. Please pay ASAP.</textarea><button onclick="sendWhatsApp()" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm w-full sm:w-auto"><i class="fab fa-whatsapp"></i> Send Reminder (Demo)</button><p class="text-xs text-gray-500 mt-4"><i class="fas fa-info-circle"></i> Real WhatsApp API will be integrated in production.</p></div>`;
             document.getElementById('pageContent').innerHTML = html;
         }
 
-        function sendWhatsApp() {
-            let cm = getCurrentMonth();
-            let unpaid = currentHostel.students.filter(s => s.monthlyFeeStatus?.[cm] === 'unpaid').length;
-            showToast(`Demo: WhatsApp would be sent to ${unpaid} students`, 'success');
-        }
+        function sendWhatsApp() { let cm = getCurrentMonth(); let unpaid = currentHostel.students.filter(s => s.monthlyFeeStatus?.[cm] === 'unpaid').length; showToast(`Demo: WhatsApp would be sent to ${unpaid} students`, 'success'); }
 
         function loadReportsPage() {
             let cm = getCurrentMonth();
             let students = currentHostel.students;
             let totalSecurity = students.reduce((sum, s) => sum + (s.securityFee || 0), 0);
             let refunded = students.filter(s => s.securityFeeRefunded).reduce((sum, s) => sum + (s.securityFee || 0), 0);
-            let html = `<div class="bg-white rounded-xl shadow-md p-6"><h3 class="text-lg font-semibold mb-4">Reports</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="bg-gray-50 p-4 rounded-lg"><h4 class="font-semibold">Summary (${cm})</h4><div class="space-y-2 mt-2 text-sm"><div class="flex justify-between"><span>Total Students:</span><span>${students.length}</span></div><div class="flex justify-between"><span>Paid:</span><span class="text-green-600">${students.filter(s => s.monthlyFeeStatus?.[cm] === 'paid').length}</span></div><div class="flex justify-between"><span>Collection:</span><span>PKR ${students.filter(s => s.monthlyFeeStatus?.[cm] === 'paid').reduce((sum, s) => sum + s.monthlyFee, 0)}</span></div><div class="flex justify-between"><span>Pending Security:</span><span class="text-red-600">PKR ${totalSecurity - refunded}</span></div></div><button onclick="exportReport()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm w-full">Export CSV</button></div>
-        <div class="bg-gray-50 p-4 rounded-lg"><h4 class="font-semibold">Monthly Collection</h4>${allMonths.map(m => `<div class="flex justify-between text-sm ${m === cm ? 'bg-yellow-50 p-1' : ''}"><span>${m}:</span><span>PKR ${students.filter(s => s.monthlyFeeStatus?.[m] === 'paid').reduce((sum, s) => sum + s.monthlyFee, 0)}</span></div>`).join('')}</div></div></div>`;
+            let html = `<div class="bg-white rounded-xl shadow-md p-6"><h3 class="text-lg font-semibold mb-4">Reports</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="bg-gray-50 p-4 rounded-lg"><h4 class="font-semibold">Summary (${cm})</h4><div class="space-y-2 mt-2 text-sm"><div class="flex justify-between"><span>Total Students:</span><span>${students.length}</span></div><div class="flex justify-between"><span>Paid:</span><span class="text-green-600">${students.filter(s => s.monthlyFeeStatus?.[cm] === 'paid').length}</span></div><div class="flex justify-between"><span>Collection:</span><span>PKR ${students.filter(s => s.monthlyFeeStatus?.[cm] === 'paid').reduce((sum, s) => sum + s.monthlyFee, 0)}</span></div><div class="flex justify-between"><span>Pending Security:</span><span class="text-red-600">PKR ${totalSecurity - refunded}</span></div></div><button onclick="exportReport()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm w-full">Export CSV</button></div><div class="bg-gray-50 p-4 rounded-lg"><h4 class="font-semibold">Monthly Collection</h4>${allMonths.map(m => `<div class="flex justify-between text-sm ${m === cm ? 'bg-yellow-50 p-1' : ''}"><span>${m}:</span><span>PKR ${students.filter(s => s.monthlyFeeStatus?.[m] === 'paid').reduce((sum, s) => sum + s.monthlyFee, 0)}</span></div>`).join('')}</div></div></div>`;
             document.getElementById('pageContent').innerHTML = html;
         }
 
         function exportReport() {
             let csv = "ID,Name,Father,Mobile,Room,Monthly Fee,Security Fee,Refunded\n";
-            currentHostel.students.forEach(s => {
-                csv += `${s.id},${s.name},${s.fatherName || ''},${s.mobile},${getRoomNumber(s.roomId)},${s.monthlyFee},${s.securityFee},${s.securityFeeRefunded ? "Yes" : "No"}\n`;
-            });
-            let blob = new Blob([csv], { type: 'text/csv' });
-            let link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `${currentHostel.name}_report.csv`;
-            link.click();
-            showToast('Report exported!', 'success');
+            currentHostel.students.forEach(s => { csv += `${s.id},${s.name},${s.fatherName || ''},${s.mobile},${getRoomNumber(s.roomId)},${s.monthlyFee},${s.securityFee},${s.securityFeeRefunded ? "Yes" : "No"}\n`; });
+            let blob = new Blob([csv], { type: 'text/csv' }); let link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `${currentHostel.name}_report.csv`; link.click(); showToast('Report exported!', 'success');
         }
 
         // Settings Page
         function loadSettingsPage() {
-            let html = `<div class="bg-white rounded-xl shadow-md p-6 max-w-2xl mx-auto"><h3 class="text-lg font-semibold mb-4">Hostel Settings</h3>
-        
-        <div class="mb-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200">
-            <h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><i class="fas fa-image text-blue-600"></i> Hostel Logo</h4>
-            <div class="flex items-center gap-4 flex-wrap">
-                <div id="settingsLogoPreview" class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white overflow-hidden">
-                    <i class="fas fa-building text-2xl"></i>
-                </div>
-                <div>
-                    <button onclick="openLogoModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
-                        <i class="fas fa-upload"></i> Change Logo
-                    </button>
-                    <p class="text-xs text-gray-500 mt-1">Upload image (JPG, PNG) or choose icon</p>
-                </div>
-            </div>
-        </div>
-        
-        <form id="settingsForm" class="space-y-4">
-            <div><label class="block font-semibold mb-1">Hostel Name</label><input type="text" id="settingsName" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.name}"></div>
-            <div><label class="block font-semibold mb-1">Address</label><textarea id="settingsAddress" rows="2" class="w-full px-3 py-2 border rounded-lg">${currentHostel.address || ''}</textarea></div>
-            <div><label class="block font-semibold mb-1">Owner Name</label><input type="text" id="settingsOwner" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.ownerName}"></div>
-            <div><label class="block font-semibold mb-1">Email</label><input type="email" id="settingsEmail" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.email}"></div>
-            <div><label class="block font-semibold mb-1">Phone</label><input type="tel" id="settingsPhone" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.phone}"></div>
-            <div><label class="block font-semibold mb-1">Change Password</label><input type="password" id="settingsPassword" class="w-full px-3 py-2 border rounded-lg" placeholder="New password"></div>
-            <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg">Save Settings</button>
-        </form>
-        <div class="mt-6 p-4 bg-gray-50 rounded-lg"><p class="text-sm"><i class="fas fa-info-circle"></i> Plan: <span class="font-semibold capitalize">${currentHostel.subscriptionPlan}</span> | Status: <span class="font-semibold">${currentHostel.subscriptionStatus}</span></p></div></div>`;
+            let html = `<div class="bg-white rounded-xl shadow-md p-6 max-w-2xl mx-auto"><h3 class="text-lg font-semibold mb-4">Hostel Settings</h3><div class="mb-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200"><h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><i class="fas fa-image text-blue-600"></i> Hostel Logo</h4><div class="flex items-center gap-4 flex-wrap"><div id="settingsLogoPreview" class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white overflow-hidden"><i class="fas fa-building text-2xl"></i></div><div><button onclick="openLogoModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition"><i class="fas fa-upload"></i> Change Logo</button><p class="text-xs text-gray-500 mt-1">Upload image (JPG, PNG) or choose icon</p></div></div></div><form id="settingsForm" class="space-y-4"><div><label class="block font-semibold mb-1">Hostel Name</label><input type="text" id="settingsName" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.name}"></div><div><label class="block font-semibold mb-1">Address</label><textarea id="settingsAddress" rows="2" class="w-full px-3 py-2 border rounded-lg">${currentHostel.address || ''}</textarea></div><div><label class="block font-semibold mb-1">Owner Name</label><input type="text" id="settingsOwner" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.ownerName}"></div><div><label class="block font-semibold mb-1">Email</label><input type="email" id="settingsEmail" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.email}"></div><div><label class="block font-semibold mb-1">Phone</label><input type="tel" id="settingsPhone" class="w-full px-3 py-2 border rounded-lg" value="${currentHostel.phone}"></div><div><label class="block font-semibold mb-1">Change Password</label><input type="password" id="settingsPassword" class="w-full px-3 py-2 border rounded-lg" placeholder="New password"></div><button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg">Save Settings</button></form><div class="mt-6 p-4 bg-gray-50 rounded-lg"><p class="text-sm"><i class="fas fa-info-circle"></i> Plan: <span class="font-semibold capitalize">${currentHostel.subscriptionPlan}</span> | Status: <span class="font-semibold">${currentHostel.subscriptionStatus}</span></p></div></div>`;
             document.getElementById('pageContent').innerHTML = html;
-
-            // Update settings logo preview
             let settingsPreview = document.getElementById('settingsLogoPreview');
-            if (settingsPreview) {
-                if (currentHostel?.logoType === 'image' && currentHostel.logoImage) {
-                    settingsPreview.innerHTML = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover rounded-full">`;
-                } else {
-                    let iconClass = currentHostel?.logoIcon || 'fas fa-building';
-                    settingsPreview.innerHTML = `<i class="${iconClass} text-white text-2xl"></i>`;
-                }
-            }
-
+            if (settingsPreview) { if (currentHostel?.logoType === 'image' && currentHostel.logoImage) { settingsPreview.innerHTML = `<img src="${currentHostel.logoImage}" class="w-full h-full object-cover rounded-full">`; } else { let iconClass = currentHostel?.logoIcon || 'fas fa-building'; settingsPreview.innerHTML = `<i class="${iconClass} text-white text-2xl"></i>`; } }
             document.getElementById('settingsForm')?.addEventListener('submit', function (e) {
                 e.preventDefault();
                 currentHostel.name = document.getElementById('settingsName').value;
@@ -1012,20 +720,15 @@
                 let np = document.getElementById('settingsPassword').value;
                 if (np && np.length >= 4) currentHostel.password = np;
                 saveHostelData();
-
-                let addressSpan = document.querySelector('#hostelAddressDisplay span');
-                if (addressSpan) addressSpan.innerHTML = currentHostel.address || 'Address not set';
-                let phoneSpan = document.querySelector('#hostelPhoneDisplay span');
-                if (phoneSpan) phoneSpan.innerHTML = currentHostel.phone || 'Phone not set';
-                let emailSpan = document.querySelector('#hostelEmailDisplay span');
-                if (emailSpan) emailSpan.innerHTML = currentHostel.email || 'Email not set';
+                let addressSpan = document.querySelector('#hostelAddressDisplay span'); if (addressSpan) addressSpan.innerHTML = currentHostel.address || 'Address not set';
+                let phoneSpan = document.querySelector('#hostelPhoneDisplay span'); if (phoneSpan) phoneSpan.innerHTML = currentHostel.phone || 'Phone not set';
+                let emailSpan = document.querySelector('#hostelEmailDisplay span'); if (emailSpan) emailSpan.innerHTML = currentHostel.email || 'Email not set';
                 document.getElementById('hostelNameDisplay').innerHTML = currentHostel.name;
                 document.getElementById('desktopHostelName').innerHTML = currentHostel.name;
                 showToast('Settings saved!', 'success');
             });
         }
 
-        // Page navigation
         function showPage(page) {
             let titles = { dashboard: 'Dashboard', students: 'Student Management', rooms: 'Room Management', roomStudents: 'Room-wise Students', fee: 'Fee Management', whatsapp: 'WhatsApp', reports: 'Reports', settings: 'Settings' };
             document.getElementById('pageTitle').innerHTML = titles[page];
@@ -1041,11 +744,7 @@
             else if (page === 'settings') loadSettingsPage();
         }
 
-        function logout() {
-            localStorage.removeItem('ehostel_hostel_loggedin');
-            localStorage.removeItem('ehostel_current_hostel');
-            window.location.href = 'hostel-login.html';
-        }
+        function logout() { localStorage.removeItem('ehostel_hostel_loggedin'); localStorage.removeItem('ehostel_current_hostel'); window.location.href = 'hostel-login.html'; }
 
         // Room form listener
         setInterval(() => {
@@ -1058,14 +757,8 @@
                     let roomTypeSelect = document.getElementById('roomTypeSelect');
                     let isCustom = roomTypeSelect.value === 'custom';
                     let roomTypeId = null, capacity = null, customFee = null;
-                    if (isCustom) {
-                        capacity = parseInt(document.getElementById('customCapacity').value);
-                        customFee = parseInt(document.getElementById('customFee').value);
-                    } else {
-                        let opt = roomTypeSelect.options[roomTypeSelect.selectedIndex];
-                        roomTypeId = parseInt(roomTypeSelect.value);
-                        capacity = parseInt(opt.getAttribute('data-capacity'));
-                    }
+                    if (isCustom) { capacity = parseInt(document.getElementById('customCapacity').value); customFee = parseInt(document.getElementById('customFee').value); } 
+                    else { let opt = roomTypeSelect.options[roomTypeSelect.selectedIndex]; roomTypeId = parseInt(roomTypeSelect.value); capacity = parseInt(opt.getAttribute('data-capacity')); }
                     if (!roomNumber || !capacity || (isCustom && !customFee)) { showToast('All fields required!', 'error'); return; }
                     if (editingRoomId) {
                         let index = currentHostel.rooms.findIndex(r => r.id === editingRoomId);
@@ -1094,9 +787,7 @@
         document.getElementById('currentDate').innerHTML = new Date().toLocaleDateString('en-PK');
         document.getElementById('mobileDate').innerHTML = new Date().toLocaleDateString('en-PK');
 
-        if (loadHostelData()) {
-            loadDashboard();
-        }
+        if (loadHostelData()) { loadDashboard(); }
 
         // Expose functions
         window.toggleSidebar = toggleSidebar;
@@ -1107,10 +798,13 @@
         window.closePaymentModal = closePaymentModal;
         window.closeRoomModal = closeRoomModal;
         window.closeMonthlyModal = closeMonthlyModal;
+        window.closeESlipModal = closeESlipModal;
+        window.printESlip = printESlip;
+        window.shareESlipOnWhatsApp = shareESlipOnWhatsApp;
         window.viewStudent = viewStudent;
         window.deleteStudent = deleteStudent;
         window.openPaymentModal = openPaymentModal;
-        window.processPayment = processPayment;
+        window.processPaymentWithSlip = processPaymentWithSlip;
         window.openAddRoomModal = openAddRoomModal;
         window.editRoom = editRoom;
         window.deleteRoom = deleteRoom;
@@ -1122,6 +816,7 @@
         window.sendWhatsApp = sendWhatsApp;
         window.exportReport = exportReport;
         window.searchStudent = searchStudent;
+        window.showStudentFullHistory = showStudentFullHistory;
         window.openLogoModal = openLogoModal;
         window.closeLogoModal = closeLogoModal;
         window.selectIcon = selectIcon;
